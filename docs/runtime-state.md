@@ -13,10 +13,11 @@ Handoff-PR: none
 Required-Base: 3556c8b73e635f87d867a0003cf4187b19075e88
 Implementation-Checkpoint: current-outcome-cockpit-route-verified-no-choice
 Prior-Outcome-Commit: b4f5ff9e4c36c6e8f1139be5418f92277215f7b0
-Remote-Parity: pre-change 9f881146 verified 0/0; current remote seal unperformed
-Tracked-Worktree: chronological-history authoring paths are owned; unrelated dirty, untracked, ignored, and GUI state remain excluded
+Remote-Parity: verify the tip of the handoff branch against origin before resuming
+Tracked-Worktree: use the handoff branch on another device and the local workstation-video-storage branch on the D-drive workstation
 ## Current Slice
 
+- Catalog P0 is available as a read-only validator at `0a2a330`. The [Catalog contract](CATALOG_CONTRACT.md) documents the CLI and 78 focused tests. Registry import (P1), GUI binding and production require their respective decisions.
 - `nlmytgen-user-visible-episode-intake-frontier-v1` is the only current proposal. The GUI now opens the exact `episode-intake-current-basis.json` content read-only with its computed SHA, then routes to the sole unanswered `viewer_outcome` gate. Old queue restore, legacy adapters, manifest load, production preflight, dry-run, and render remain blocked until successor intake binding; no content or substitute deliverable was created.
 - It adopts no topic, script, asset, layout, or prior benchmark style and stops at one content-goal choice. `v004r2`, the six-family loop, rejected SVG carriers, and prior proofs remain historical evidence only.
 - `history_japan_standard_time_001 v004r2` is closed as explicit `ADAPT /
@@ -131,17 +132,16 @@ supersession evidenceはなく、cue_002 portable bundleや他authorityへ伝播
 - Public CLI: `src/cli/main.py`
 - Focused tests: `tests/test_portable_review_bundle.py`
 - Existing immutable schemas: `schemas/review_bundle_v1/`
-- Descriptor:
-  `production_pilots/factory_canaries/food_expiry_labels_001/cue_002_portable_review_bundle_descriptor.json`
-- Machine receipt:
-  `production_pilots/factory_canaries/food_expiry_labels_001/cue_002_portable_review_bundle_machine_receipt.json`
+- Descriptor: `production_pilots/factory_canaries/food_expiry_labels_001/cue_002_portable_review_bundle_descriptor.json`
+- Machine receipt: `production_pilots/factory_canaries/food_expiry_labels_001/cue_002_portable_review_bundle_machine_receipt.json`
 - Report: `docs/verification/PORTABLE_REVIEW_BUNDLE_VALIDATION_2026-07-27.md`
 - Machine report: `docs/verification/PORTABLE_REVIEW_BUNDLE_VALIDATION_2026-07-27.json`
 
 Re-enter by fetching the handoff branch, requiring `HEAD...@{upstream}=0/0` and
 tracked clean, then reading `AGENTS.md` → `docs/REPO_LOCAL_RULES.md` → this file。
-Restore with `uv sync --extra dev --locked` and `cd gui; npm ci` only when
-dependencies are absent。Do not rebuild the accepted v1 output in place。
+Restore with `uv sync --extra dev --locked` and run `npm ci` in `gui` when dependencies are absent. Use `start-gui.ps1` to open the outcome cockpit.
+On the D-drive workstation, `workstation-video-storage` retains the local storage launcher and YMM4 sample changes. Keep that branch for this installation. Video, screenshots and Playwright captures are in the local workspace.
+Do not rebuild the accepted v1 output in place.
 
 ## Active Boundaries
 
