@@ -1,6 +1,6 @@
 """Rebind Episode 002 state-dependent metadata without reading local media.
 
-The verified-local-evidence pilot binds ``docs/runtime-state.md`` into its
+The verified-local-evidence pilot binds ``CONTINUATION.md`` into its
 source manifest.  A project-state transition therefore changes a three-file
 metadata closure: the source manifest, its validation readback, and the
 internal-review manifest's source snapshot/current-state pointer.  This module
@@ -25,7 +25,9 @@ PACKAGE_RELATIVE = Path(
     "production_pilots/yukkuri_newsroom_content_spine_002"
 )
 PILOT_RELATIVE = PACKAGE_RELATIVE / "verified_local_evidence_input_pilot"
-RUNTIME_STATE_RELATIVE = Path("docs/runtime-state.md")
+RUNTIME_STATE_RELATIVE = Path("CONTINUATION.md")
+# Frozen pilot manifests written before the state document moved still name this path.
+LEGACY_RUNTIME_STATE_RELATIVE = Path("docs/runtime-state.md")
 SOURCE_MANIFEST_RELATIVE = PILOT_RELATIVE / "source_bundle_manifest.json"
 INPUT_READBACK_RELATIVE = PILOT_RELATIVE / "input_validation_readback.json"
 INTERNAL_REVIEW_MANIFEST_RELATIVE = (
@@ -123,8 +125,12 @@ def rebind_episode_002_integration_metadata(
             f"RUNTIME_SOURCE_COUNT:{len(runtime_sources)}"
         )
     runtime_source = runtime_sources[0]
-    if runtime_source.get("repo_relative_path") != RUNTIME_STATE_RELATIVE.as_posix():
+    if runtime_source.get("repo_relative_path") not in (
+        RUNTIME_STATE_RELATIVE.as_posix(),
+        LEGACY_RUNTIME_STATE_RELATIVE.as_posix(),
+    ):
         raise Episode002IntegrationMetadataError("RUNTIME_SOURCE_PATH_MISMATCH")
+    runtime_source["repo_relative_path"] = RUNTIME_STATE_RELATIVE.as_posix()
     runtime_source["sha256"] = runtime_hash
     runtime_source["status"] = state["Project-State-ID"]
     _write_json(source_path, source_manifest)

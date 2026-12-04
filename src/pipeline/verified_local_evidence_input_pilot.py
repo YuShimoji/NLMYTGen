@@ -96,7 +96,7 @@ DIAGNOSTIC_RECEIPT_RELATIVE = DIAGNOSTIC_ROOT_RELATIVE / "diagnostic_project_rec
 PROFILE_RELATIVE = Path(
     "ymm4_character_alias_profiles/ymm4_4_53_0_9_yukkuri_characters_v1.json"
 )
-RUNTIME_STATE_RELATIVE = Path("docs/runtime-state.md")
+RUNTIME_STATE_RELATIVE = Path("CONTINUATION.md")
 
 
 CUES: tuple[dict[str, Any], ...] = (

@@ -14,7 +14,7 @@ selected_next_axis: newsroom-background-animation-minimal-integrated-scene-probe
   "source_scene_preview_observation_path": "samples/_probe/newsroom_handoff/yukkuri_animation_scene_preview_observation_v1.json",
   "source_scene_choreography_contract_path": "samples/_probe/newsroom_handoff/yukkuri_animation_scene_choreography_contract_v1.json",
   "source_scene_choreography_probe_readback_path": "samples/_probe/newsroom_handoff/yukkuri_animation_scene_choreography_probe_v1.json",
-  "repo_root": "C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage"
+  "repo_root": "D:\\wt\\nlm-cont2"
 }
 ```
 

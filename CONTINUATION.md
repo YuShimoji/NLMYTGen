@@ -1,3 +1,17 @@
+---
+Project-State-ID: yukkuri-six-channel-reverse-benchmark-v1
+State-Revision: 2026-12-04.1
+Updated: 2026-12-04 JST
+Product-State: six-benchmarks-configured-reproduction-evidence-pending
+Product-Gate: six-complete-reference-evidence-sets
+Recommended-Next: prepare-b05-authorized-static-evidence-intake
+External-State: local-feature-branch
+Development-Audio-Policy: static_only_and_silent
+Handoff-Branch: codex/yukkuri-six-benchmark-reverse-engineering-v1
+Handoff-PR: none
+Required-Base: 543b46ee5f9dd1ced48ed48b912c23449652fa3f
+---
+
 # CONTINUATION — NLMYTGen
 
 最終確認: 2026-12-04（`docs/runtime-state.md`（110行、2026-08-03）の主張を git・ブランチ・実ファイルと照合して移した。`docs/project-context.md`・`docs/PROJECT_COCKPIT.md` も確かめた）
@@ -25,7 +39,7 @@ NotebookLM 由来の台本から、YMM4 で実際に書き出せるゆっくり�
 | D1 | B05 の証拠 intake の入力を、誰が・どの形で用意するか | A: 本人が許可した全文台本・話者対応・タイムライン・字幕と配置の計測・権利確認済みの代替素材・YMM4 で保存したテンプレートを渡す / B: 先に別の B0x を選ぶ / C: 保留 | A で B05 を既存の IR・registry・テンプレート経路へ対応づけ、静的 readback まで進められる。B・C は着手順が変わる | B05 の intake、G-28 の完成 | 未起票 |
 | D2 | 次に進める線をどれにするか | A: G-28 ベンチマーク（B05 から） / B: generated video challenge（YMM4 実行体が前提） / C: 2026-07-28 の PROJECT_COCKPIT が示す Electron 43.2.0 互換の隔離監査 | 同時に進める線を 1 本に絞れる。現状は 3 本の「次の一手」が別文書に並んでいる | D1、challenge の再開、Electron 対応 | 未起票 |
 | D3 | 許可できる `YukkuriMovieMaker.exe` を用意する・場所を指定するか | 本人がインストール済みの場所を示す / 取得・EULA 同意を本人が行う / 当面しない | 示されれば challenge と B05 の書き出し比較を再開できる。取得・インストール・EULA 同意は本人の操作 | challenge の書き出し、全ターゲットの最終 render 比較 | 未起票 |
-| D4 | `docs/runtime-state.md` と `docs/PROJECT_COCKPIT.md` を CONTINUATION.md へ寄せて廃止するか（コードの付け替えを含む） | A: 付け替えて廃止する（`scripts/check_project_state_sync.py`、`src/pipeline/episode_002_integration_metadata.py` ほか、テスト約 6 本の変更） / B: 現状維持 | A は状態文書が 1 本になる。B は 2 文書が残り、内容がずれたまま | 状態文書の 1 本化 | 未起票 |
+| D4 | `docs/PROJECT_COCKPIT.md`（GitHub 上の要約。ヘッダ項目は本書と同期を検査する）と、`docs/project-context.md` 先頭の古い「現在」節をどうするか | A: PROJECT_COCKPIT を廃止して README から本書へ向ける / B: 現状維持（ヘッダ項目だけ本書と同期） | A は状態文書が 1 本になる（`scripts/check_project_state_sync.py` の検査対象を変える）。B は 2 本のまま | 状態文書の完全な 1 本化 | 未起票 |
 | D5 | 53 commit 先のこのブランチを master へ統合するか | 統合する / 現状維持 | 統合すると、別 lane の worktree 3 本（先行 6〜32 commit）との整理が必要になる | 統合、worktree の整理 | 未起票 |
 
 ## 次の一手
@@ -38,13 +52,13 @@ NotebookLM 由来の台本から、YMM4 で実際に書き出せるゆっくり�
 
 - 書き出しに使える YMM4 実行体が無い（2026-08-13 の記録）。解消: D3。
 - 証拠の入力（全文台本・計測・権利確認済み素材）が無い。解消: D1。
-- 状態の正本が分散している。`docs/runtime-state.md`（2026-08-03）は B05 intake、`docs/PROJECT_COCKPIT.md`（2026-07-28）は Electron 43.2.0 の監査、`docs/project-context.md`（4359 行）の先頭は 2026-07-28 の handoff を「現在」と書いている。後ろ 2 本は古く、状態が混在している（この文書では移していない）。解消: D2・D4。
-- `scripts/check_project_state_sync.py` は削除前から失敗している（runtime-state と PROJECT_COCKPIT の Recommended-Next・External-State が不一致）。解消: D2・D4。
+- 状態の正本が分散している。`docs/PROJECT_COCKPIT.md` の本文（2026-07-28 時点の Electron 43.2.0 監査）と `docs/project-context.md` の先頭（2026-07-28 の handoff を「現在」と記載、4359 行）が古いまま。ヘッダ項目は 2026-12-04 に本書へ揃えた（新しい方を採用）が、本文は直していない。解消: D2・D4。
+- `scripts/check_project_state_sync.py` は削除前に失敗していた（runtime-state と PROJECT_COCKPIT の Recommended-Next・External-State が不一致）。2026-12-04 に PROJECT_COCKPIT のヘッダを本書へ揃えて PASS にした。
 - 未確認: `docs/ai/STATUS_AND_HANDOFF.md` は状態ではなく handoff の書式規則（Ruleset v20）なので、廃止せず残した。YMM4 実行体の有無（2026-12-04 は未確認）。
 
 ## 引き継ぎ
 
-- 基準 commit: `68bcb2e`。この文書は別 worktree で `docs/continuation-md-20261204` に commit する。
-- テスト結果: `docs/runtime-state.md` を消すとテスト・スクリプトが壊れることを確認した（`tests/test_episode_002_integration_metadata.py` が失敗、`scripts/check_project_state_sync.py` が `missing file` で終了）。そのため旧文書は残置した。全体テストの合格数は取っていない。
+- 基準 commit: `68bcb2e`。この文書は別 worktree で commit した（commit は `git log -1 -- CONTINUATION.md`）。2026-07-12 の episode 002 pilot の凍結 metadata は `docs/runtime-state.md` を名指しのままで、再結び付けはしていない（`docs/verification/episode_002_default_branch_integration_receipt.json` が hash を固定しているため）。
+- テスト結果: 付け替えの前後で `pytest tests` の失敗は同じ 43 件（別 worktree で ignored の局所素材が無いため。比較済み）。`scripts/check_project_state_sync.py` は PASS。`docs/runtime-state.md` は削除済み（読込先は本書の front matter とセクション）。
 - 作業ツリー: 主 checkout には別作業の未コミット変更（`docs/DEVELOPMENT_GENERATED_VIDEO_CHALLENGE.md` の変更 27 行、`production_pilots/development_generated_video_challenge_001/` の新規）があり、触っていない。
 - 上流との一致: 主 checkout の `codex/yukkuri-six-benchmark-reverse-engineering-v1` は上流と `0 0`。

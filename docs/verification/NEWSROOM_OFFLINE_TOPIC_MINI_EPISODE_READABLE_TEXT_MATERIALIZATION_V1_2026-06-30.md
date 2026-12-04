@@ -66,9 +66,9 @@ selected_next_axis: newsroom-offline-topic-mini-episode-readable-preview-operato
 {
   "artifact_id": "local_ignored_offline_topic_mini_episode_readable_text_probe",
   "repo_relative_path": "_tmp/newsroom_manual_probe/offline_topic_mini_episode_capsule_materialized_v2_readable_text.ymmp",
-  "folder_full_path_current_host": "C:\\Users\\PLANNER007\\NLMYTGen\\_tmp\\newsroom_manual_probe",
-  "file_full_path_current_host": "C:\\Users\\PLANNER007\\NLMYTGen\\_tmp\\newsroom_manual_probe\\offline_topic_mini_episode_capsule_materialized_v2_readable_text.ymmp",
-  "launcher_or_open_command": "Invoke-Item -LiteralPath \"C:\\Users\\PLANNER007\\NLMYTGen\\_tmp\\newsroom_manual_probe\\offline_topic_mini_episode_capsule_materialized_v2_readable_text.ymmp\"",
+  "folder_full_path_current_host": "D:\\wt\\nlm-cont2\\_tmp\\newsroom_manual_probe",
+  "file_full_path_current_host": "D:\\wt\\nlm-cont2\\_tmp\\newsroom_manual_probe\\offline_topic_mini_episode_capsule_materialized_v2_readable_text.ymmp",
+  "launcher_or_open_command": "Invoke-Item -LiteralPath \"D:\\wt\\nlm-cont2\\_tmp\\newsroom_manual_probe\\offline_topic_mini_episode_capsule_materialized_v2_readable_text.ymmp\"",
   "target_exists": true,
   "access_state": "verified_present",
   "access_evidence_level": "L3_VERIFIED_PRESENT",
@@ -77,11 +77,11 @@ selected_next_axis: newsroom-offline-topic-mini-episode-readable-preview-operato
   "git_check_ignore_result": {
     "command": "git check-ignore -v -- _tmp/newsroom_manual_probe/offline_topic_mini_episode_capsule_materialized_v2_readable_text.ymmp",
     "returncode": 0,
-    "stdout": ".gitignore:37:_tmp/\t_tmp/newsroom_manual_probe/offline_topic_mini_episode_capsule_materialized_v2_readable_text.ymmp",
+    "stdout": ".gitignore:35:_tmp/\t_tmp/newsroom_manual_probe/offline_topic_mini_episode_capsule_materialized_v2_readable_text.ymmp",
     "stderr": "",
     "ignored": true
   },
-  "size": 267097
+  "size": 266971
 }
 ```
 
@@ -93,8 +93,8 @@ selected_next_axis: newsroom-offline-topic-mini-episode-readable-preview-operato
   "readback_status": "readable_text_pass",
   "artifact_id": "local_ignored_offline_topic_mini_episode_readable_text_probe",
   "repo_relative_path": "_tmp/newsroom_manual_probe/offline_topic_mini_episode_capsule_materialized_v2_readable_text.ymmp",
-  "folder_full_path_current_host": "C:\\Users\\PLANNER007\\NLMYTGen\\_tmp\\newsroom_manual_probe",
-  "file_full_path_current_host": "C:\\Users\\PLANNER007\\NLMYTGen\\_tmp\\newsroom_manual_probe\\offline_topic_mini_episode_capsule_materialized_v2_readable_text.ymmp",
+  "folder_full_path_current_host": "D:\\wt\\nlm-cont2\\_tmp\\newsroom_manual_probe",
+  "file_full_path_current_host": "D:\\wt\\nlm-cont2\\_tmp\\newsroom_manual_probe\\offline_topic_mini_episode_capsule_materialized_v2_readable_text.ymmp",
   "target_exists": true,
   "access_state": "verified_present",
   "access_evidence_level": "L3_VERIFIED_PRESENT",
@@ -103,12 +103,12 @@ selected_next_axis: newsroom-offline-topic-mini-episode-readable-preview-operato
   "git_check_ignore_result": {
     "command": "git check-ignore -v -- _tmp/newsroom_manual_probe/offline_topic_mini_episode_capsule_materialized_v2_readable_text.ymmp",
     "returncode": 0,
-    "stdout": ".gitignore:37:_tmp/\t_tmp/newsroom_manual_probe/offline_topic_mini_episode_capsule_materialized_v2_readable_text.ymmp",
+    "stdout": ".gitignore:35:_tmp/\t_tmp/newsroom_manual_probe/offline_topic_mini_episode_capsule_materialized_v2_readable_text.ymmp",
     "stderr": "",
     "ignored": true
   },
-  "size": 267097,
-  "file_sha256": "a0e17bd2b589b208f2cd4ce98b86c9a88377967bd567ff94240cb7832be329e9",
+  "size": 266971,
+  "file_sha256": "c83069a86f59413766f22e2cde13a7d96289a134cad8204bd953c10f5f10e67f",
   "item_type_counts": {
     "TextItem": 5,
     "GroupItem": 8,

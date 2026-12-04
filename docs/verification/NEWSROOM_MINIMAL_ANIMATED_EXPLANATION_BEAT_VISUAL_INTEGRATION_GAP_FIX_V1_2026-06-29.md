@@ -15,7 +15,7 @@ selected_next_axis: newsroom-minimal-animated-explanation-beat-v2-preview-operat
   "source_contract_path": "samples/_probe/newsroom_handoff/minimal_animated_explanation_beat_contract_v1.json",
   "source_v1_probe_path": "_tmp/newsroom_manual_probe/minimal_animated_explanation_beat_mainline_v1.ymmp",
   "v2_probe_path": "_tmp/newsroom_manual_probe/minimal_animated_explanation_beat_mainline_v2_visible_integration.ymmp",
-  "repo_root": "C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage"
+  "repo_root": "D:\\wt\\nlm-cont2"
 }
 ```
 
@@ -47,8 +47,8 @@ selected_next_axis: newsroom-minimal-animated-explanation-beat-v2-preview-operat
   "readback_status": "structural_pass",
   "target_exists": true,
   "repo_relative_path": "_tmp/newsroom_manual_probe/minimal_animated_explanation_beat_mainline_v1.ymmp",
-  "file_sha256": "45d4b08862d3a2062bd828fb89a47d3a59ade8bbd25082e6c3777808dce3817f",
-  "file_size_bytes": 224099,
+  "file_sha256": "200cbd6898e2571ba690b4ab1c262be10b5b487e3c55c12fe5734e1877eab37c",
+  "file_size_bytes": 223514,
   "timeline": {
     "fps": 60,
     "length_frames": 720,
@@ -74,7 +74,7 @@ selected_next_axis: newsroom-minimal-animated-explanation-beat-v2-preview-operat
   "git_check_ignore_result": {
     "command": "git check-ignore -v -- _tmp/newsroom_manual_probe/minimal_animated_explanation_beat_mainline_v1.ymmp",
     "returncode": 0,
-    "stdout": ".gitignore:37:_tmp/\t_tmp/newsroom_manual_probe/minimal_animated_explanation_beat_mainline_v1.ymmp",
+    "stdout": ".gitignore:35:_tmp/\t_tmp/newsroom_manual_probe/minimal_animated_explanation_beat_mainline_v1.ymmp",
     "stderr": "",
     "ignored": true
   },
@@ -124,9 +124,9 @@ selected_next_axis: newsroom-minimal-animated-explanation-beat-v2-preview-operat
 {
   "artifact_id": "local_ignored_minimal_animated_explanation_beat_v2_visible_integration_probe",
   "repo_relative_path": "_tmp/newsroom_manual_probe/minimal_animated_explanation_beat_mainline_v2_visible_integration.ymmp",
-  "folder_full_path_current_host": "C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage\\_tmp\\newsroom_manual_probe",
-  "file_full_path_current_host": "C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage\\_tmp\\newsroom_manual_probe\\minimal_animated_explanation_beat_mainline_v2_visible_integration.ymmp",
-  "launcher_or_open_command": "Invoke-Item -LiteralPath \"C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage\\_tmp\\newsroom_manual_probe\\minimal_animated_explanation_beat_mainline_v2_visible_integration.ymmp\"",
+  "folder_full_path_current_host": "D:\\wt\\nlm-cont2\\_tmp\\newsroom_manual_probe",
+  "file_full_path_current_host": "D:\\wt\\nlm-cont2\\_tmp\\newsroom_manual_probe\\minimal_animated_explanation_beat_mainline_v2_visible_integration.ymmp",
+  "launcher_or_open_command": "Invoke-Item -LiteralPath \"D:\\wt\\nlm-cont2\\_tmp\\newsroom_manual_probe\\minimal_animated_explanation_beat_mainline_v2_visible_integration.ymmp\"",
   "target_exists": true,
   "access_state": "verified_present",
   "access_evidence_level": "L3_VERIFIED_PRESENT",
@@ -135,11 +135,11 @@ selected_next_axis: newsroom-minimal-animated-explanation-beat-v2-preview-operat
   "git_check_ignore_result": {
     "command": "git check-ignore -v -- _tmp/newsroom_manual_probe/minimal_animated_explanation_beat_mainline_v2_visible_integration.ymmp",
     "returncode": 0,
-    "stdout": ".gitignore:37:_tmp/\t_tmp/newsroom_manual_probe/minimal_animated_explanation_beat_mainline_v2_visible_integration.ymmp",
+    "stdout": ".gitignore:35:_tmp/\t_tmp/newsroom_manual_probe/minimal_animated_explanation_beat_mainline_v2_visible_integration.ymmp",
     "stderr": "",
     "ignored": true
   },
-  "size": 232740,
+  "size": 232155,
   "visible_text_or_overlay_item_count": 1,
   "animation_item_count": 16,
   "materialization_status": "materialized_ignored_local_probe"
@@ -154,8 +154,8 @@ selected_next_axis: newsroom-minimal-animated-explanation-beat-v2-preview-operat
   "readback_status": "structural_pass",
   "target_exists": true,
   "repo_relative_path": "_tmp/newsroom_manual_probe/minimal_animated_explanation_beat_mainline_v2_visible_integration.ymmp",
-  "file_sha256": "001cc6e3c32eb545e25c810f228f9b24dd287404ac68cefb15ac8908e3f512b6",
-  "file_size_bytes": 232740,
+  "file_sha256": "e3996ee0e24be75063f088246f9731ae4b3140c0c395b56cf0cc51b038cd2e26",
+  "file_size_bytes": 232155,
   "timeline": {
     "fps": 60,
     "length_frames": 720,
@@ -185,7 +185,7 @@ selected_next_axis: newsroom-minimal-animated-explanation-beat-v2-preview-operat
   "git_check_ignore_result": {
     "command": "git check-ignore -v -- _tmp/newsroom_manual_probe/minimal_animated_explanation_beat_mainline_v2_visible_integration.ymmp",
     "returncode": 0,
-    "stdout": ".gitignore:37:_tmp/\t_tmp/newsroom_manual_probe/minimal_animated_explanation_beat_mainline_v2_visible_integration.ymmp",
+    "stdout": ".gitignore:35:_tmp/\t_tmp/newsroom_manual_probe/minimal_animated_explanation_beat_mainline_v2_visible_integration.ymmp",
     "stderr": "",
     "ignored": true
   },

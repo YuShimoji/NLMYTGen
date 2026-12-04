@@ -25,8 +25,8 @@
     "target_exists": true,
     "access_state": "verified_present",
     "access_evidence_level": "L3_VERIFIED_PRESENT",
-    "file_full_path_current_host": "C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage\\_tmp\\newsroom_manual_probe\\background_animation_minimal_integrated_scene_probe_v1.ymmp",
-    "launcher_or_open_command": "Invoke-Item -LiteralPath \"C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage\\_tmp\\newsroom_manual_probe\\background_animation_minimal_integrated_scene_probe_v1.ymmp\""
+    "file_full_path_current_host": "D:\\wt\\nlm-cont2\\_tmp\\newsroom_manual_probe\\background_animation_minimal_integrated_scene_probe_v1.ymmp",
+    "launcher_or_open_command": "Invoke-Item -LiteralPath \"D:\\wt\\nlm-cont2\\_tmp\\newsroom_manual_probe\\background_animation_minimal_integrated_scene_probe_v1.ymmp\""
   },
   "tempo_policy_application": {
     "default_light_reenactment_beat": "0.75s / 45 frames",
@@ -36,7 +36,7 @@
     "primitive_tempo_loop_reopened": false
   },
   "operator_instruction": {
-    "open_command": "Invoke-Item -LiteralPath \"C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage\\_tmp\\newsroom_manual_probe\\background_animation_minimal_integrated_scene_probe_v1.ymmp\"",
+    "open_command": "Invoke-Item -LiteralPath \"D:\\wt\\nlm-cont2\\_tmp\\newsroom_manual_probe\\background_animation_minimal_integrated_scene_probe_v1.ymmp\"",
     "requested_response": "short_freeform_observation_later",
     "look_for_points": [
       "Does the mini-scene feel like scene-directed motion rather than primitive playback?",

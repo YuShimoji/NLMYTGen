@@ -28,9 +28,9 @@ selected_next_axis: newsroom-yukkuri-animation-tempo-sweep-preview-operator-inst
 {
   "artifact_id": "local_ignored_v3_tempo_fix_probe",
   "repo_relative_path": "_tmp/newsroom_manual_probe/yukkuri_animation_primitive_probe_v3_tempo_fix.ymmp",
-  "folder_full_path_current_host": "C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage\\_tmp\\newsroom_manual_probe",
-  "file_full_path_current_host": "C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage\\_tmp\\newsroom_manual_probe\\yukkuri_animation_primitive_probe_v3_tempo_fix.ymmp",
-  "launcher_or_open_command": "Invoke-Item -LiteralPath \"C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage\\_tmp\\newsroom_manual_probe\\yukkuri_animation_primitive_probe_v3_tempo_fix.ymmp\"",
+  "folder_full_path_current_host": "D:\\wt\\nlm-cont2\\_tmp\\newsroom_manual_probe",
+  "file_full_path_current_host": "D:\\wt\\nlm-cont2\\_tmp\\newsroom_manual_probe\\yukkuri_animation_primitive_probe_v3_tempo_fix.ymmp",
+  "launcher_or_open_command": "Invoke-Item -LiteralPath \"D:\\wt\\nlm-cont2\\_tmp\\newsroom_manual_probe\\yukkuri_animation_primitive_probe_v3_tempo_fix.ymmp\"",
   "target_exists": true,
   "access_state": "verified_present",
   "access_evidence_level": "L3_VERIFIED_PRESENT",
@@ -39,11 +39,11 @@ selected_next_axis: newsroom-yukkuri-animation-tempo-sweep-preview-operator-inst
   "git_check_ignore_result": {
     "command": "git check-ignore -v -- _tmp/newsroom_manual_probe/yukkuri_animation_primitive_probe_v3_tempo_fix.ymmp",
     "returncode": 0,
-    "stdout": ".gitignore:37:_tmp/\t_tmp/newsroom_manual_probe/yukkuri_animation_primitive_probe_v3_tempo_fix.ymmp",
+    "stdout": ".gitignore:35:_tmp/\t_tmp/newsroom_manual_probe/yukkuri_animation_primitive_probe_v3_tempo_fix.ymmp",
     "stderr": "",
     "ignored": true
   },
-  "size": 261241
+  "size": 260526
 }
 ```
 
@@ -136,9 +136,9 @@ selected_next_axis: newsroom-yukkuri-animation-tempo-sweep-preview-operator-inst
 {
   "artifact_id": "local_ignored_v4_tempo_sweep_probe",
   "repo_relative_path": "_tmp/newsroom_manual_probe/yukkuri_animation_primitive_probe_v4_tempo_sweep.ymmp",
-  "folder_full_path_current_host": "C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage\\_tmp\\newsroom_manual_probe",
-  "file_full_path_current_host": "C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage\\_tmp\\newsroom_manual_probe\\yukkuri_animation_primitive_probe_v4_tempo_sweep.ymmp",
-  "launcher_or_open_command": "Invoke-Item -LiteralPath \"C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage\\_tmp\\newsroom_manual_probe\\yukkuri_animation_primitive_probe_v4_tempo_sweep.ymmp\"",
+  "folder_full_path_current_host": "D:\\wt\\nlm-cont2\\_tmp\\newsroom_manual_probe",
+  "file_full_path_current_host": "D:\\wt\\nlm-cont2\\_tmp\\newsroom_manual_probe\\yukkuri_animation_primitive_probe_v4_tempo_sweep.ymmp",
+  "launcher_or_open_command": "Invoke-Item -LiteralPath \"D:\\wt\\nlm-cont2\\_tmp\\newsroom_manual_probe\\yukkuri_animation_primitive_probe_v4_tempo_sweep.ymmp\"",
   "target_exists": true,
   "access_state": "verified_present",
   "access_evidence_level": "L3_VERIFIED_PRESENT",
@@ -147,11 +147,11 @@ selected_next_axis: newsroom-yukkuri-animation-tempo-sweep-preview-operator-inst
   "git_check_ignore_result": {
     "command": "git check-ignore -v -- _tmp/newsroom_manual_probe/yukkuri_animation_primitive_probe_v4_tempo_sweep.ymmp",
     "returncode": 0,
-    "stdout": ".gitignore:37:_tmp/\t_tmp/newsroom_manual_probe/yukkuri_animation_primitive_probe_v4_tempo_sweep.ymmp",
+    "stdout": ".gitignore:35:_tmp/\t_tmp/newsroom_manual_probe/yukkuri_animation_primitive_probe_v4_tempo_sweep.ymmp",
     "stderr": "",
     "ignored": true
   },
-  "size": 811331
+  "size": 808666
 }
 ```
 
@@ -162,8 +162,8 @@ selected_next_axis: newsroom-yukkuri-animation-tempo-sweep-preview-operator-inst
 {
   "readback_status": "structural_pass",
   "target_exists": true,
-  "file_sha256": "664c6a0abe9774aa96e4c937694fec6371a0c5f6eb2ce8d6d4c18f118a9bdc19",
-  "file_size_bytes": 811331,
+  "file_sha256": "7dba5556794c1b09059e5d1caa8bf1fa7f391b9227d0bb4de1a8ceaefa451c31",
+  "file_size_bytes": 808666,
   "timeline": {
     "fps": 60,
     "length_frames": 1125,
@@ -273,7 +273,7 @@ selected_next_axis: newsroom-yukkuri-animation-tempo-sweep-preview-operator-inst
   "git_check_ignore_result": {
     "command": "git check-ignore -v -- _tmp/newsroom_manual_probe/yukkuri_animation_primitive_probe_v4_tempo_sweep.ymmp",
     "returncode": 0,
-    "stdout": ".gitignore:37:_tmp/\t_tmp/newsroom_manual_probe/yukkuri_animation_primitive_probe_v4_tempo_sweep.ymmp",
+    "stdout": ".gitignore:35:_tmp/\t_tmp/newsroom_manual_probe/yukkuri_animation_primitive_probe_v4_tempo_sweep.ymmp",
     "stderr": "",
     "ignored": true
   },

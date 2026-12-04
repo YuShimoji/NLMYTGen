@@ -12,19 +12,19 @@
     "source_background_animation_mvp_freeze_path": "samples/_probe/newsroom_handoff/background_animation_mvp_freeze_v1.json",
     "source_episode_capsule_path": "samples/_probe/newsroom_handoff/episode_production_capsule_v1.json",
     "source_minimal_episode_packet_path": "samples/_probe/newsroom_handoff/minimal_episode_packet.json",
-    "repo_root": "C:\\Users\\PLANNER007\\NLMYTGen"
+    "repo_root": "D:\\wt\\nlm-cont2"
   },
   "source_probe_access_state": {
     "source_observation_role": "user_reported_yym4_preview_via_supervisor_prompt",
     "user_reported_full_path": "C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage\\_tmp\\newsroom_manual_probe\\rss_dry_run_animated_explanation_beat_v1.ymmp",
     "repo_relative_path": "_tmp/newsroom_manual_probe/rss_dry_run_animated_explanation_beat_v1.ymmp",
-    "current_workspace_full_path": "C:\\Users\\PLANNER007\\NLMYTGen\\_tmp\\newsroom_manual_probe\\rss_dry_run_animated_explanation_beat_v1.ymmp",
-    "current_workspace_target_exists": false,
+    "current_workspace_full_path": "D:\\wt\\nlm-cont2\\_tmp\\newsroom_manual_probe\\rss_dry_run_animated_explanation_beat_v1.ymmp",
+    "current_workspace_target_exists": true,
     "current_workspace_access_note": "Ignored local .ymmp artifacts are host-local. This slice records the user's preview observation and does not recreate the .ymmp.",
     "git_check_ignore_result": {
       "command": "git check-ignore -v -- _tmp/newsroom_manual_probe/rss_dry_run_animated_explanation_beat_v1.ymmp",
       "returncode": 0,
-      "stdout": ".gitignore:37:_tmp/\t_tmp/newsroom_manual_probe/rss_dry_run_animated_explanation_beat_v1.ymmp",
+      "stdout": ".gitignore:35:_tmp/\t_tmp/newsroom_manual_probe/rss_dry_run_animated_explanation_beat_v1.ymmp",
       "stderr": "",
       "ignored": true
     },

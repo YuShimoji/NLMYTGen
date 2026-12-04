@@ -15,7 +15,7 @@ selected_next_axis: newsroom-background-animation-minimal-integrated-scene-previ
   "source_integration_plan_path": "samples/_probe/newsroom_handoff/background_animation_integration_plan_v1.json",
   "source_nod_head_ymmp_path": "samples/nod_head.ymmp",
   "local_probe_path": "_tmp/newsroom_manual_probe/background_animation_minimal_integrated_scene_probe_v1.ymmp",
-  "repo_root": "C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage"
+  "repo_root": "D:\\wt\\nlm-cont2"
 }
 ```
 
@@ -212,9 +212,9 @@ selected_next_axis: newsroom-background-animation-minimal-integrated-scene-previ
 {
   "artifact_id": "local_ignored_minimal_integrated_scene_probe",
   "repo_relative_path": "_tmp/newsroom_manual_probe/background_animation_minimal_integrated_scene_probe_v1.ymmp",
-  "folder_full_path_current_host": "C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage\\_tmp\\newsroom_manual_probe",
-  "file_full_path_current_host": "C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage\\_tmp\\newsroom_manual_probe\\background_animation_minimal_integrated_scene_probe_v1.ymmp",
-  "launcher_or_open_command": "Invoke-Item -LiteralPath \"C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage\\_tmp\\newsroom_manual_probe\\background_animation_minimal_integrated_scene_probe_v1.ymmp\"",
+  "folder_full_path_current_host": "D:\\wt\\nlm-cont2\\_tmp\\newsroom_manual_probe",
+  "file_full_path_current_host": "D:\\wt\\nlm-cont2\\_tmp\\newsroom_manual_probe\\background_animation_minimal_integrated_scene_probe_v1.ymmp",
+  "launcher_or_open_command": "Invoke-Item -LiteralPath \"D:\\wt\\nlm-cont2\\_tmp\\newsroom_manual_probe\\background_animation_minimal_integrated_scene_probe_v1.ymmp\"",
   "target_exists": true,
   "access_state": "verified_present",
   "access_evidence_level": "L3_VERIFIED_PRESENT",
@@ -223,11 +223,11 @@ selected_next_axis: newsroom-background-animation-minimal-integrated-scene-previ
   "git_check_ignore_result": {
     "command": "git check-ignore -v -- _tmp/newsroom_manual_probe/background_animation_minimal_integrated_scene_probe_v1.ymmp",
     "returncode": 0,
-    "stdout": ".gitignore:37:_tmp/\t_tmp/newsroom_manual_probe/background_animation_minimal_integrated_scene_probe_v1.ymmp",
+    "stdout": ".gitignore:35:_tmp/\t_tmp/newsroom_manual_probe/background_animation_minimal_integrated_scene_probe_v1.ymmp",
     "stderr": "",
     "ignored": true
   },
-  "size": 224108
+  "size": 223523
 }
 ```
 

@@ -21,7 +21,7 @@ selected_next_axis: newsroom-minimal-animated-explanation-beat-preview-operator-
   "source_caption_timing_plan_path": "samples/_probe/newsroom_handoff/episode_caption_timing_plan_v1.json",
   "source_caption_csv_import_candidate_path": "samples/_probe/newsroom_handoff/caption_csv_import_candidate_readback_v1.json",
   "local_probe_path": "_tmp/newsroom_manual_probe/minimal_animated_explanation_beat_mainline_v1.ymmp",
-  "repo_root": "C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage"
+  "repo_root": "D:\\wt\\nlm-cont2"
 }
 ```
 
@@ -89,9 +89,9 @@ selected_next_axis: newsroom-minimal-animated-explanation-beat-preview-operator-
   "local_probe_access": {
     "artifact_id": "local_ignored_minimal_animated_explanation_beat_probe",
     "repo_relative_path": "_tmp/newsroom_manual_probe/minimal_animated_explanation_beat_mainline_v1.ymmp",
-    "folder_full_path_current_host": "C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage\\_tmp\\newsroom_manual_probe",
-    "file_full_path_current_host": "C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage\\_tmp\\newsroom_manual_probe\\minimal_animated_explanation_beat_mainline_v1.ymmp",
-    "launcher_or_open_command": "Invoke-Item -LiteralPath \"C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage\\_tmp\\newsroom_manual_probe\\minimal_animated_explanation_beat_mainline_v1.ymmp\"",
+    "folder_full_path_current_host": "D:\\wt\\nlm-cont2\\_tmp\\newsroom_manual_probe",
+    "file_full_path_current_host": "D:\\wt\\nlm-cont2\\_tmp\\newsroom_manual_probe\\minimal_animated_explanation_beat_mainline_v1.ymmp",
+    "launcher_or_open_command": "Invoke-Item -LiteralPath \"D:\\wt\\nlm-cont2\\_tmp\\newsroom_manual_probe\\minimal_animated_explanation_beat_mainline_v1.ymmp\"",
     "target_exists": true,
     "access_state": "verified_present",
     "access_evidence_level": "L3_VERIFIED_PRESENT",
@@ -100,17 +100,17 @@ selected_next_axis: newsroom-minimal-animated-explanation-beat-preview-operator-
     "git_check_ignore_result": {
       "command": "git check-ignore -v -- _tmp/newsroom_manual_probe/minimal_animated_explanation_beat_mainline_v1.ymmp",
       "returncode": 0,
-      "stdout": ".gitignore:37:_tmp/\t_tmp/newsroom_manual_probe/minimal_animated_explanation_beat_mainline_v1.ymmp",
+      "stdout": ".gitignore:35:_tmp/\t_tmp/newsroom_manual_probe/minimal_animated_explanation_beat_mainline_v1.ymmp",
       "stderr": "",
       "ignored": true
     },
-    "size": 224099
+    "size": 223514
   },
   "local_probe_readback": {
     "readback_status": "structural_pass",
     "target_exists": true,
-    "file_sha256": "45d4b08862d3a2062bd828fb89a47d3a59ade8bbd25082e6c3777808dce3817f",
-    "file_size_bytes": 224099,
+    "file_sha256": "200cbd6898e2571ba690b4ab1c262be10b5b487e3c55c12fe5734e1877eab37c",
+    "file_size_bytes": 223514,
     "timeline": {
       "fps": 60,
       "length_frames": 720,
@@ -134,7 +134,7 @@ selected_next_axis: newsroom-minimal-animated-explanation-beat-preview-operator-
     "git_check_ignore_result": {
       "command": "git check-ignore -v -- _tmp/newsroom_manual_probe/minimal_animated_explanation_beat_mainline_v1.ymmp",
       "returncode": 0,
-      "stdout": ".gitignore:37:_tmp/\t_tmp/newsroom_manual_probe/minimal_animated_explanation_beat_mainline_v1.ymmp",
+      "stdout": ".gitignore:35:_tmp/\t_tmp/newsroom_manual_probe/minimal_animated_explanation_beat_mainline_v1.ymmp",
       "stderr": "",
       "ignored": true
     },

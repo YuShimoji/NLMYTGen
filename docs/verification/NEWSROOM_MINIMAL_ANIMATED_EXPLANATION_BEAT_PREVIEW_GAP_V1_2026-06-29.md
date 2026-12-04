@@ -14,7 +14,7 @@ render_gate: L0_no_render
   "source_contract_path": "samples/_probe/newsroom_handoff/minimal_animated_explanation_beat_contract_v1.json",
   "source_v1_probe_path": "_tmp/newsroom_manual_probe/minimal_animated_explanation_beat_mainline_v1.ymmp",
   "v2_probe_path": "_tmp/newsroom_manual_probe/minimal_animated_explanation_beat_mainline_v2_visible_integration.ymmp",
-  "repo_root": "C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage"
+  "repo_root": "D:\\wt\\nlm-cont2"
 }
 ```
 
@@ -46,8 +46,8 @@ render_gate: L0_no_render
   "readback_status": "structural_pass",
   "target_exists": true,
   "repo_relative_path": "_tmp/newsroom_manual_probe/minimal_animated_explanation_beat_mainline_v1.ymmp",
-  "file_sha256": "45d4b08862d3a2062bd828fb89a47d3a59ade8bbd25082e6c3777808dce3817f",
-  "file_size_bytes": 224099,
+  "file_sha256": "200cbd6898e2571ba690b4ab1c262be10b5b487e3c55c12fe5734e1877eab37c",
+  "file_size_bytes": 223514,
   "timeline": {
     "fps": 60,
     "length_frames": 720,
@@ -73,7 +73,7 @@ render_gate: L0_no_render
   "git_check_ignore_result": {
     "command": "git check-ignore -v -- _tmp/newsroom_manual_probe/minimal_animated_explanation_beat_mainline_v1.ymmp",
     "returncode": 0,
-    "stdout": ".gitignore:37:_tmp/\t_tmp/newsroom_manual_probe/minimal_animated_explanation_beat_mainline_v1.ymmp",
+    "stdout": ".gitignore:35:_tmp/\t_tmp/newsroom_manual_probe/minimal_animated_explanation_beat_mainline_v1.ymmp",
     "stderr": "",
     "ignored": true
   },

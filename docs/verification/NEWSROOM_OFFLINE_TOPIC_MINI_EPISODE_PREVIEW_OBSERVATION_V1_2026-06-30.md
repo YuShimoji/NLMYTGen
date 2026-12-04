@@ -42,7 +42,7 @@ render_gate: L0_no_render
   "readback_status": "user_preview_observation_recorded",
   "target_exists": true,
   "repo_relative_path": "_tmp/newsroom_manual_probe/offline_topic_mini_episode_capsule_materialized_v1.ymmp",
-  "file_full_path_current_host": "C:\\Users\\PLANNER007\\NLMYTGen\\_tmp\\newsroom_manual_probe\\offline_topic_mini_episode_capsule_materialized_v1.ymmp",
+  "file_full_path_current_host": "D:\\wt\\nlm-cont2\\_tmp\\newsroom_manual_probe\\offline_topic_mini_episode_capsule_materialized_v1.ymmp",
   "text_item_count": 5,
   "text_field_values": [
     "A topic-like item is not a video yet; first prove the source boundary.",

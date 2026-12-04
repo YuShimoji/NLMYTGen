@@ -12,7 +12,7 @@
     "source_integration_plan_path": "samples/_probe/newsroom_handoff/background_animation_integration_plan_v1.json",
     "source_nod_head_ymmp_path": "samples/nod_head.ymmp",
     "local_probe_path": "_tmp/newsroom_manual_probe/background_animation_minimal_integrated_scene_probe_v1.ymmp",
-    "repo_root": "C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage"
+    "repo_root": "D:\\wt\\nlm-cont2"
   },
   "scene_description": {
     "scene_id": "background_animation_minimal_integrated_scene_probe_v1",
@@ -124,9 +124,9 @@
   "local_probe_access": {
     "artifact_id": "local_ignored_minimal_integrated_scene_probe",
     "repo_relative_path": "_tmp/newsroom_manual_probe/background_animation_minimal_integrated_scene_probe_v1.ymmp",
-    "folder_full_path_current_host": "C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage\\_tmp\\newsroom_manual_probe",
-    "file_full_path_current_host": "C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage\\_tmp\\newsroom_manual_probe\\background_animation_minimal_integrated_scene_probe_v1.ymmp",
-    "launcher_or_open_command": "Invoke-Item -LiteralPath \"C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage\\_tmp\\newsroom_manual_probe\\background_animation_minimal_integrated_scene_probe_v1.ymmp\"",
+    "folder_full_path_current_host": "D:\\wt\\nlm-cont2\\_tmp\\newsroom_manual_probe",
+    "file_full_path_current_host": "D:\\wt\\nlm-cont2\\_tmp\\newsroom_manual_probe\\background_animation_minimal_integrated_scene_probe_v1.ymmp",
+    "launcher_or_open_command": "Invoke-Item -LiteralPath \"D:\\wt\\nlm-cont2\\_tmp\\newsroom_manual_probe\\background_animation_minimal_integrated_scene_probe_v1.ymmp\"",
     "target_exists": true,
     "access_state": "verified_present",
     "access_evidence_level": "L3_VERIFIED_PRESENT",
@@ -135,17 +135,17 @@
     "git_check_ignore_result": {
       "command": "git check-ignore -v -- _tmp/newsroom_manual_probe/background_animation_minimal_integrated_scene_probe_v1.ymmp",
       "returncode": 0,
-      "stdout": ".gitignore:37:_tmp/\t_tmp/newsroom_manual_probe/background_animation_minimal_integrated_scene_probe_v1.ymmp",
+      "stdout": ".gitignore:35:_tmp/\t_tmp/newsroom_manual_probe/background_animation_minimal_integrated_scene_probe_v1.ymmp",
       "stderr": "",
       "ignored": true
     },
-    "size": 224108
+    "size": 223523
   },
   "local_probe_readback": {
     "readback_status": "structural_pass",
     "target_exists": true,
-    "file_sha256": "df5b97b43029cf03410f6a38615d6c7de19e926571d19fd25e5de0f4cf06ee7d",
-    "file_size_bytes": 224108,
+    "file_sha256": "f31f362cee15e574cd202ce3abe6a551c27c7b17893cab7610fb2634c6313d72",
+    "file_size_bytes": 223523,
     "timeline": {
       "fps": 60,
       "length_frames": 720,
@@ -178,7 +178,7 @@
         "head_rotation_values": [
           0.0
         ],
-        "face_file_path": "C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage\\samples\\characterAnimSample\\reimu_easy.png",
+        "face_file_path": "D:\\wt\\nlm-cont2\\samples\\characterAnimSample\\reimu_easy.png",
         "status": "pass"
       },
       {
@@ -199,7 +199,7 @@
         "head_rotation_values": [
           0.0
         ],
-        "face_file_path": "C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage\\samples\\characterAnimSample\\reimu_panic.png",
+        "face_file_path": "D:\\wt\\nlm-cont2\\samples\\characterAnimSample\\reimu_panic.png",
         "status": "pass"
       },
       {
@@ -222,7 +222,7 @@
           -8.0,
           0.0
         ],
-        "face_file_path": "C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage\\samples\\characterAnimSample\\reimu_panic.png",
+        "face_file_path": "D:\\wt\\nlm-cont2\\samples\\characterAnimSample\\reimu_panic.png",
         "status": "pass"
       },
       {
@@ -243,7 +243,7 @@
         "head_rotation_values": [
           0.0
         ],
-        "face_file_path": "C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage\\samples\\characterAnimSample\\reimu_panic.png",
+        "face_file_path": "D:\\wt\\nlm-cont2\\samples\\characterAnimSample\\reimu_panic.png",
         "status": "pass"
       }
     ],
@@ -276,7 +276,7 @@
     "git_check_ignore_result": {
       "command": "git check-ignore -v -- _tmp/newsroom_manual_probe/background_animation_minimal_integrated_scene_probe_v1.ymmp",
       "returncode": 0,
-      "stdout": ".gitignore:37:_tmp/\t_tmp/newsroom_manual_probe/background_animation_minimal_integrated_scene_probe_v1.ymmp",
+      "stdout": ".gitignore:35:_tmp/\t_tmp/newsroom_manual_probe/background_animation_minimal_integrated_scene_probe_v1.ymmp",
       "stderr": "",
       "ignored": true
     },

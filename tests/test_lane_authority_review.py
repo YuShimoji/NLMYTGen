@@ -46,7 +46,7 @@ def _state_text(prefix: str) -> str:
 
 def _write_repo(repo: Path, *, aligned: bool = False) -> None:
     (repo / "docs").mkdir(parents=True)
-    (repo / "docs" / "runtime-state.md").write_text(
+    (repo / "CONTINUATION.md").write_text(
         _state_text("runtime"), encoding="utf-8"
     )
     (repo / "docs" / "PROJECT_COCKPIT.md").write_text(
@@ -55,7 +55,7 @@ def _write_repo(repo: Path, *, aligned: bool = False) -> None:
     _git(repo, "init")
     _git(repo, "config", "user.name", "Test User")
     _git(repo, "config", "user.email", "test@example.invalid")
-    _git(repo, "add", "docs")
+    _git(repo, "add", ".")
     _git(repo, "commit", "-m", "test state")
 
 
@@ -103,10 +103,10 @@ def test_remote_state_is_read_from_git_object_without_checkout(tmp_path: Path) -
     _write_repo(tmp_path)
     original_branch = _git(tmp_path, "branch", "--show-current")
     _git(tmp_path, "switch", "-c", "successor")
-    (tmp_path / "docs" / "runtime-state.md").write_text(
+    (tmp_path / "CONTINUATION.md").write_text(
         _state_text("successor"), encoding="utf-8"
     )
-    _git(tmp_path, "add", "docs/runtime-state.md")
+    _git(tmp_path, "add", "CONTINUATION.md")
     _git(tmp_path, "commit", "-m", "successor state")
     successor_commit = _git(tmp_path, "rev-parse", "HEAD")
     _git(tmp_path, "switch", original_branch)

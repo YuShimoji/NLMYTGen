@@ -1,16 +1,16 @@
 # NLMYTGen Project Cockpit
 
-Project-State-ID: new-banknote-portable-dependency-lock-authority-v1
-State-Revision: 2026-07-28.1
-Updated: 2026-07-28 JST
-Product-State: accepted-real-media-internal-cut-with-portable-dependency-authority
-Product-Gate: gui-security-major-compatibility
-Recommended-Next: audit-electron-43-2-0-compatibility-in-isolated-successor
-External-State: public-repo-feature-branch
-Development-Audio-Policy: silent_by_default
-Handoff-Branch: codex/nlmytgen-dependency-lock-authority-v1
+Project-State-ID: yukkuri-six-channel-reverse-benchmark-v1
+State-Revision: 2026-12-04.1
+Updated: 2026-12-04 JST
+Product-State: six-benchmarks-configured-reproduction-evidence-pending
+Product-Gate: six-complete-reference-evidence-sets
+Recommended-Next: prepare-b05-authorized-static-evidence-intake
+External-State: local-feature-branch
+Development-Audio-Policy: static_only_and_silent
+Handoff-Branch: codex/yukkuri-six-benchmark-reverse-engineering-v1
 Handoff-PR: none
-Required-Base: c9c5f4bd50b86edd72cd3dc92254dc7ea02bee7e
+Required-Base: 543b46ee5f9dd1ced48ed48b912c23449652fa3f
 Outcome-Commit: resolved-by-current-branch-tip
 Remote-Parity: 0/0 verified after handoff push on 2026-07-28 JST
 Tracked-Worktree: tracked state clean after handoff; ignored development environments preserved

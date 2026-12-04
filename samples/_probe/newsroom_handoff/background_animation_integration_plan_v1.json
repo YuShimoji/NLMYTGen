@@ -10,7 +10,7 @@
     "source_scene_preview_observation_path": "samples/_probe/newsroom_handoff/yukkuri_animation_scene_preview_observation_v1.json",
     "source_mvp_policy_path": "samples/_probe/newsroom_handoff/background_animation_mvp_policy_v1.json",
     "source_scene_choreography_contract_path": "samples/_probe/newsroom_handoff/yukkuri_animation_scene_choreography_contract_v1.json",
-    "repo_root": "C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage"
+    "repo_root": "D:\\wt\\nlm-cont2"
   },
   "selected_next_axis": "newsroom-background-animation-minimal-integrated-scene-probe-v1",
   "integrated_scene_probe_spec": {

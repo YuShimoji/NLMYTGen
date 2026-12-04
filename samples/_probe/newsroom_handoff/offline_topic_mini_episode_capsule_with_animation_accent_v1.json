@@ -11,7 +11,7 @@
   "source_bridge_path": "samples/_probe/newsroom_handoff/offline_topic_mini_episode_capsule_bridge_v1.json",
   "source_topic_fixture_path": "samples/_probe/newsroom_handoff/rss_dry_run_topic_to_animated_explanation_beat_v1.json",
   "source_context": {
-    "repo_root": "C:\\Users\\PLANNER007\\NLMYTGen",
+    "repo_root": "D:\\wt\\nlm-cont2",
     "source_bridge_path": "samples/_probe/newsroom_handoff/offline_topic_mini_episode_capsule_bridge_v1.json",
     "source_preview_observation_path": "samples/_probe/newsroom_handoff/rss_dry_run_animated_beat_preview_observation_v1.json",
     "source_topic_fixture_path": "samples/_probe/newsroom_handoff/rss_dry_run_topic_to_animated_explanation_beat_v1.json",
@@ -261,8 +261,8 @@
   "local_artifact_access": {
     "artifact_id": "local_ignored_offline_topic_mini_episode_capsule_candidate",
     "repo_relative_path": "_tmp/newsroom_manual_probe/offline_topic_mini_episode_capsule_with_animation_accent_v1.ymmp",
-    "folder_full_path_current_host": "C:\\Users\\PLANNER007\\NLMYTGen\\_tmp\\newsroom_manual_probe",
-    "file_full_path_current_host": "C:\\Users\\PLANNER007\\NLMYTGen\\_tmp\\newsroom_manual_probe\\offline_topic_mini_episode_capsule_with_animation_accent_v1.ymmp",
+    "folder_full_path_current_host": "D:\\wt\\nlm-cont2\\_tmp\\newsroom_manual_probe",
+    "file_full_path_current_host": "D:\\wt\\nlm-cont2\\_tmp\\newsroom_manual_probe\\offline_topic_mini_episode_capsule_with_animation_accent_v1.ymmp",
     "target_exists": false,
     "access_state": "not_created_deferred",
     "access_evidence_level": "L1_IGNORED_PATH_CONFIRMED_NO_FILE",
@@ -271,7 +271,7 @@
     "git_check_ignore_result": {
       "command": "git check-ignore -v -- _tmp/newsroom_manual_probe/offline_topic_mini_episode_capsule_with_animation_accent_v1.ymmp",
       "returncode": 0,
-      "stdout": ".gitignore:37:_tmp/\t_tmp/newsroom_manual_probe/offline_topic_mini_episode_capsule_with_animation_accent_v1.ymmp",
+      "stdout": ".gitignore:35:_tmp/\t_tmp/newsroom_manual_probe/offline_topic_mini_episode_capsule_with_animation_accent_v1.ymmp",
       "stderr": "",
       "ignored": true
     },

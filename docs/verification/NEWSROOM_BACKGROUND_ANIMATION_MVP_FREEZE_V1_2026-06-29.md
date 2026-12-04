@@ -16,7 +16,7 @@ render_gate: L0_no_render
   "source_operator_instruction_path": "samples/_probe/newsroom_handoff/background_animation_minimal_integrated_scene_operator_instruction_v1.json",
   "source_probe_id": "newsroom_background_animation_minimal_integrated_scene_probe_v1_2026_06_29",
   "source_probe_path": "_tmp/newsroom_manual_probe/background_animation_minimal_integrated_scene_probe_v1.ymmp",
-  "repo_root": "C:\\Users\\thank\\Storage\\Media Contents Projects\\NLMYTGen-mainline-slot-linkage"
+  "repo_root": "D:\\wt\\nlm-cont2"
 }
 ```
 

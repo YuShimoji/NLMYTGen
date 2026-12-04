@@ -17,7 +17,7 @@ selected_next_axis: newsroom-offline-topic-mini-episode-capsule-with-animation-a
   "source_background_animation_mvp_freeze_path": "samples/_probe/newsroom_handoff/background_animation_mvp_freeze_v1.json",
   "source_episode_capsule_path": "samples/_probe/newsroom_handoff/episode_production_capsule_v1.json",
   "source_minimal_episode_packet_path": "samples/_probe/newsroom_handoff/minimal_episode_packet.json",
-  "repo_root": "C:\\Users\\PLANNER007\\NLMYTGen"
+  "repo_root": "D:\\wt\\nlm-cont2"
 }
 ```
 
