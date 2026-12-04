@@ -39,6 +39,7 @@ NotebookLM 由来の台本から、YMM4 で実際に書き出せるゆっくり�
 - 書き出しに使える YMM4 実行体が無い（2026-08-13 の記録）。解消: D3。
 - 証拠の入力（全文台本・計測・権利確認済み素材）が無い。解消: D1。
 - 状態の正本が分散している。`docs/runtime-state.md`（2026-08-03）は B05 intake、`docs/PROJECT_COCKPIT.md`（2026-07-28）は Electron 43.2.0 の監査、`docs/project-context.md`（4359 行）の先頭は 2026-07-28 の handoff を「現在」と書いている。後ろ 2 本は古く、状態が混在している（この文書では移していない）。解消: D2・D4。
+- `scripts/check_project_state_sync.py` は削除前から失敗している（runtime-state と PROJECT_COCKPIT の Recommended-Next・External-State が不一致）。解消: D2・D4。
 - 未確認: `docs/ai/STATUS_AND_HANDOFF.md` は状態ではなく handoff の書式規則（Ruleset v20）なので、廃止せず残した。YMM4 実行体の有無（2026-12-04 は未確認）。
 
 ## 引き継ぎ
