@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 DEFAULT_REPO_ROOT = Path(__file__).resolve().parents[1]
-MAX_RUNTIME_STATE_LINES = 160
+MAX_RUNTIME_STATE_LINES = 150
 
 _STATE_ID_RE = re.compile(r"^Project-State-ID: ([a-z0-9]+(?:-[a-z0-9]+)*)$")
 _UPDATED_RE = re.compile(r"^Updated: (\d{4}-\d{2}-\d{2} JST)$")
@@ -107,7 +107,7 @@ def check_project_state_sync(
 
     root = Path(repo_root).resolve()
     errors: list[str] = []
-    runtime = _read_text(root, "docs/runtime-state.md", errors)
+    runtime = _read_text(root, "CONTINUATION.md", errors)
     cockpit = _read_text(root, "docs/PROJECT_COCKPIT.md", errors)
     readme = _read_text(root, "README.md", errors)
 
@@ -116,21 +116,21 @@ def check_project_state_sync(
     runtime_fields: dict[str, str] = {}
     cockpit_fields: dict[str, str] = {}
     if runtime is not None:
-        runtime_id = _state_id(runtime, "docs/runtime-state.md", errors)
-        runtime_updated = _updated_value(runtime, "docs/runtime-state.md", errors)
-        runtime_fields = _shared_fields(runtime, "docs/runtime-state.md", errors)
+        runtime_id = _state_id(runtime, "CONTINUATION.md", errors)
+        runtime_updated = _updated_value(runtime, "CONTINUATION.md", errors)
+        runtime_fields = _shared_fields(runtime, "CONTINUATION.md", errors)
         current_slice_count = sum(
-            line == "## Current Slice" for line in runtime.splitlines()
+            line == "## 現在地" for line in runtime.splitlines()
         )
         if current_slice_count != 1:
             errors.append(
-                "docs/runtime-state.md: expected exactly one '## Current Slice'; "
+                "CONTINUATION.md: expected exactly one '## 現在地'; "
                 f"found {current_slice_count}"
             )
         line_count = len(runtime.splitlines())
         if line_count > MAX_RUNTIME_STATE_LINES:
             errors.append(
-                f"docs/runtime-state.md: {line_count} lines exceeds {MAX_RUNTIME_STATE_LINES}"
+                f"CONTINUATION.md: {line_count} lines exceeds {MAX_RUNTIME_STATE_LINES}"
             )
 
     if cockpit is not None:
@@ -141,7 +141,7 @@ def check_project_state_sync(
     if runtime_id is not None and cockpit_id is not None and runtime_id != cockpit_id:
         errors.append(
             "Project-State-ID mismatch: "
-            f"runtime-state={runtime_id}, PROJECT_COCKPIT={cockpit_id}"
+            f"CONTINUATION={runtime_id}, PROJECT_COCKPIT={cockpit_id}"
         )
     if (
         runtime_updated is not None
@@ -150,7 +150,7 @@ def check_project_state_sync(
     ):
         errors.append(
             "Updated mismatch: "
-            f"runtime-state={runtime_updated}, PROJECT_COCKPIT={cockpit_updated}"
+            f"CONTINUATION={runtime_updated}, PROJECT_COCKPIT={cockpit_updated}"
         )
     for field_name in _SHARED_FIELD_PATTERNS:
         runtime_value = runtime_fields.get(field_name)
@@ -161,7 +161,7 @@ def check_project_state_sync(
             and runtime_value != cockpit_value
         ):
             errors.append(
-                f"{field_name} mismatch: runtime-state={runtime_value}, "
+                f"{field_name} mismatch: CONTINUATION={runtime_value}, "
                 f"PROJECT_COCKPIT={cockpit_value}"
             )
 

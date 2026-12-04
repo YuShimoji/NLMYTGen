@@ -29,7 +29,7 @@ def _write_state_repo(
         f"Recommended-Next: {runtime_next}",
         "External-State: public-repo-feature-branch",
         "",
-        "## Current Slice",
+        "## 現在地",
         "",
         "The local review slice is active.",
     ]
@@ -41,7 +41,7 @@ def _write_state_repo(
             for index in range(runtime_line_count - len(runtime_lines))
         )
 
-    (docs / "runtime-state.md").write_text(
+    (docs.parent / "CONTINUATION.md").write_text(
         "\n".join(runtime_lines) + "\n", encoding="utf-8"
     )
     (docs / "PROJECT_COCKPIT.md").write_text(
@@ -86,7 +86,7 @@ def test_project_state_sync_rejects_mismatched_ids(tmp_path) -> None:
         cockpit_id="episode-002-real-input",
     )
     assert check_project_state_sync(tmp_path) == [
-        "Project-State-ID mismatch: runtime-state=episode-002-local-review, "
+        "Project-State-ID mismatch: CONTINUATION=episode-002-local-review, "
         "PROJECT_COCKPIT=episode-002-real-input"
     ]
 
@@ -94,7 +94,7 @@ def test_project_state_sync_rejects_mismatched_ids(tmp_path) -> None:
 def test_project_state_sync_rejects_mismatched_updated_dates(tmp_path) -> None:
     _write_state_repo(tmp_path, cockpit_updated="2026-07-09 JST")
     assert check_project_state_sync(tmp_path) == [
-        "Updated mismatch: runtime-state=2026-07-10 JST, "
+        "Updated mismatch: CONTINUATION=2026-07-10 JST, "
         "PROJECT_COCKPIT=2026-07-09 JST"
     ]
 
@@ -103,7 +103,7 @@ def test_project_state_sync_rejects_same_day_next_action_drift(tmp_path) -> None
     _write_state_repo(tmp_path, cockpit_next="prepare-verified-real-input")
     assert check_project_state_sync(tmp_path) == [
         "Recommended-Next mismatch: "
-        "runtime-state=verify-ymm4-five-observations, "
+        "CONTINUATION=verify-ymm4-five-observations, "
         "PROJECT_COCKPIT=prepare-verified-real-input"
     ]
 
@@ -120,9 +120,9 @@ def test_project_state_sync_checks_expected_state_id(tmp_path) -> None:
 
 
 def test_project_state_sync_rejects_oversize_runtime_state(tmp_path) -> None:
-    _write_state_repo(tmp_path, runtime_line_count=161)
+    _write_state_repo(tmp_path, runtime_line_count=151)
     assert check_project_state_sync(tmp_path) == [
-        "docs/runtime-state.md: 161 lines exceeds 160"
+        "CONTINUATION.md: 151 lines exceeds 150"
     ]
 
 

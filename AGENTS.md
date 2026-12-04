@@ -6,7 +6,7 @@ manual, status snapshot, closeout template, roadmap, or handoff log.
 ## Read Order
 
 1. `docs/REPO_LOCAL_RULES.md`
-2. `docs/runtime-state.md`
+2. `CONTINUATION.md`
 
 Read additional docs only when the current task needs them. If you are unsure
 where to look, use `docs/NAV.md`.
@@ -21,7 +21,7 @@ Project ID: p8130fd12f2.
 - Repo-local docs override global Codex fallback rules and global prompt helpers.
 - `docs/REPO_LOCAL_RULES.md` owns daily hard rules, restart budget, ask hygiene,
   closeout expectations, and git follow-through.
-- `docs/runtime-state.md` owns the current slice and next action.
+- `CONTINUATION.md` owns the current slice and next action.
 - `docs/INVARIANTS.md` owns non-negotiable product boundaries.
 
 ## Anti-Growth Rule
@@ -33,7 +33,7 @@ Put changes in the narrow owner instead:
 
 - Rules / ask / closeout behavior: `docs/REPO_LOCAL_RULES.md` or
   `docs/INTERACTION_NOTES.md`
-- Current state / next action: `docs/runtime-state.md`
+- Current state / next action: `CONTINUATION.md`
 - Decision log / handoff history: `docs/project-context.md`
 - Document map: `docs/NAV.md`
 

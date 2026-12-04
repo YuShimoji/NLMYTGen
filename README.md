@@ -8,7 +8,7 @@ NotebookLM の出力を YMM4 (ゆっくりMovieMaker4) 用 CSV に変換し、�
 
 1. [AGENTS.md](AGENTS.md) — 短い入口ポインタ
 2. [docs/REPO_LOCAL_RULES.md](docs/REPO_LOCAL_RULES.md) — 日常の実行・質問・検証・Git ルール
-3. [docs/runtime-state.md](docs/runtime-state.md) — 160行以内の現在位置と次の decision point
+3. [CONTINUATION.md](CONTINUATION.md) — 150行以内の現在位置と次の decision point
 
 GitHub 上で現在地だけを読む場合は
 [docs/PROJECT_COCKPIT.md](docs/PROJECT_COCKPIT.md) を開いてください。機能全件は

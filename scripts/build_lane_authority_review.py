@@ -114,7 +114,7 @@ def _capture_remote_candidate(repo_root: Path, remote_ref: str) -> dict[str, Any
             "error": commit.stderr or commit.stdout or "ref not available",
         }
 
-    state_file = _git(repo_root, "show", f"{remote_ref}:docs/runtime-state.md")
+    state_file = _git(repo_root, "show", f"{remote_ref}:CONTINUATION.md")
     if state_file.returncode != 0:
         return {
             "ref": remote_ref,
@@ -126,7 +126,7 @@ def _capture_remote_candidate(repo_root: Path, remote_ref: str) -> dict[str, Any
 
     try:
         state = parse_state_text(
-            state_file.stdout, source=f"{remote_ref}:docs/runtime-state.md"
+            state_file.stdout, source=f"{remote_ref}:CONTINUATION.md"
         )
     except ValueError as exc:
         return {
@@ -199,7 +199,7 @@ def build_lane_authority_review(
     """Return a review packet without changing files, refs, index, or worktree."""
 
     root = Path(repo_root).resolve()
-    runtime = _read_local_state(root, "docs/runtime-state.md")
+    runtime = _read_local_state(root, "CONTINUATION.md")
     cockpit = _read_local_state(root, "docs/PROJECT_COCKPIT.md")
     comparison = [
         {

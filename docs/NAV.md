@@ -8,11 +8,11 @@
 
 1. [AGENTS.md](../AGENTS.md) — 入口・境界・再アンカリング手順の正本
 2. [REPO_LOCAL_RULES.md](REPO_LOCAL_RULES.md) — 短い front-door。Core Rules / Reporting / Ask Hygiene
-3. [runtime-state.md](runtime-state.md) — 160 行以内の current capsule。product state / gate / recommended next / hard gates の正本
+3. [CONTINUATION.md](../CONTINUATION.md) — 150 行以内の current capsule。product state / gate / recommended next / hard gates の正本
 
 通常再開はここで止める。フル再アンカリングは、境界不明・drift 検出・user 明示の REANCHOR / REFRESH / AUDIT などの例外時だけ `AGENTS.md` の例外手順を使う。
 
-GitHub 上で現在地だけを読む場合は [PROJECT_COCKPIT.md](PROJECT_COCKPIT.md) を使う。内部正本の `runtime-state.md` と同じ `Project-State-ID` を持つ追跡済みミラーであり、別の状態正本ではない。
+GitHub 上で現在地だけを読む場合は [PROJECT_COCKPIT.md](PROJECT_COCKPIT.md) を使う。内部正本の `CONTINUATION.md` と同じ `Project-State-ID` を持つ追跡済みミラーであり、別の状態正本ではない。
 
 **別端末再開**では、上の3点を読んだ後にだけ
 [project-context.md](project-context.md) 最上部の「現在の別端末再開ハンドオフ」を開く。
@@ -30,7 +30,7 @@ GitHub 上で現在地だけを読む場合は [PROJECT_COCKPIT.md](PROJECT_COCK
 
 ## 2. 正本マップ（仕様・台帳・検証索引）
 
-- [PROJECT_LANES.md](PROJECT_LANES.md) — **project lane navigation / `content-production-lanes/v1` 対応表**: 既存の operational lane map を保ったまま、A〜E を NLMYTGen の実データ・独立要件 vector・順序付き first-failed requirement・再入条件へ写像する。`CONTROL_ONLY` であり、production gate、進捗率、roadmap、`runtime-state.md` の current authority を置き換えない
+- [PROJECT_LANES.md](PROJECT_LANES.md) — **project lane navigation / `content-production-lanes/v1` 対応表**: 既存の operational lane map を保ったまま、A〜E を NLMYTGen の実データ・独立要件 vector・順序付き first-failed requirement・再入条件へ写像する。`CONTROL_ONLY` であり、production gate、進捗率、roadmap、`CONTINUATION.md` の current authority を置き換えない
 - [GUI_MINIMUM_PATH.md](GUI_MINIMUM_PATH.md) — **Electron GUI**: 最小ファイル集合・必須/任意・ウィザード範囲（S-3 / S-6b）・L2/L3/creative 検証ラダー
 - [TASK_DEVELOPMENT_CYCLE_SPEC.md](TASK_DEVELOPMENT_CYCLE_SPEC.md) — **改善レビューサイクル正本**: タスクごとの review surface / machine proof / human signal / close gate / next artifact。G-27 Real Estate DX、本流/sidequest 境界、Baseball screen plan、GUI/YMM4 の見る場所を統一する
 - [INTERACTION_NOTES.md](INTERACTION_NOTES.md) — **対話 failure class**: broad question、manual proof 転送、status drift、形式先行を防ぐ
@@ -79,7 +79,7 @@ GitHub 上で現在地だけを読む場合は [PROJECT_COCKPIT.md](PROJECT_COCK
 
 **いまどこまで終わっているか**は、次を見る。
 
-- [runtime-state.md](runtime-state.md) の shared state fields / Product Position / Human or External Decision Points
+- [CONTINUATION.md](../CONTINUATION.md) の shared state fields / Product Position / Human or External Decision Points
 - [TASK_DEVELOPMENT_CYCLE_SPEC.md](TASK_DEVELOPMENT_CYCLE_SPEC.md) の G-27 / 本流-sidequest 境界 / Baseball / GUI-YMM4 review cycle
 - [verification/P02-production-adoption-proof.md](verification/P02-production-adoption-proof.md) の G-24 基盤受け入れ・採用記録
 - 案件ごとの `*-proof.md` や verification 配下の JSON 証跡

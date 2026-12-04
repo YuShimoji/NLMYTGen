@@ -8,7 +8,7 @@ Status: canonical
 
 1. `AGENTS.md`
 2. `docs/REPO_LOCAL_RULES.md`
-3. `docs/runtime-state.md`
+3. `CONTINUATION.md`
 4. 必要になった gate / workflow / invariant / ledger / handoff の該当節だけ
 
 ## Resume / Continue / Refresh
