@@ -40,4 +40,4 @@ Put changes in the narrow owner instead:
 Global files under `C:\Users\thank\.codex\` are fallback helpers, not NLMYTGen
 authority.
 
-growth-baseline: files=1350 md=298 worktrees=5
+growth-baseline: files=1350 md=298 worktrees=3
