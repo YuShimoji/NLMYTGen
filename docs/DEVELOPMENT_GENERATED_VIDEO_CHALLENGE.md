@@ -3,7 +3,7 @@
 ## Current challenge identity
 
 - Challenge ID: `DEVELOPMENT_GENERATED_VIDEO_CHALLENGE-20260813-NLMYTGEN-001`
-- State: `inputs_live_verified_renderer_unavailable`
+- State: `review_independent_inputs_materialized_renderer_unavailable`
 - Review candidate: none
 - Rendered MP4: none
 
@@ -111,5 +111,33 @@ Render only after a permissible existing `YukkuriMovieMaker.exe` is available;
 download, installation, EULA acceptance, and substitution with a Python video
 renderer remain outside this challenge. Do not fabricate an MP4 or review
 route while that actuator is absent.
+
+## Materialized review-independent input package
+
+The package is kept outside the repository as a work output, at
+`D:\AI-Runs\NLMYTGen\development_generated_video_challenge_001\` on the
+originating workstation. Its scripts read the repository root from the
+`NLMYTGEN_REPO_ROOT` environment variable. It selects the
+authorized non-canonical contiguous `cue_001` through `cue_006` excerpt. It
+preserves all six source texts and their order. This is the shortest possible
+six-cue window by the prior saved YMM4 timing: 2,835 frames / 47.25 seconds at
+the prior settings, compared with 2,871, 2,899, and 2,981 frames for the other
+six-cue windows. It forms a complete development micro-arc: opening question,
+feature overview, then watermark, hologram, deep-intaglio, and microtext checks.
+
+The package does not claim that the old timing already meets the challenge.
+It records a provisional YMM4-owned 140% voice-speed target, estimated at
+2,025 frames / 33.75 seconds, and fails closed until the newly imported YMM4
+VoiceItems read back inside the required 20--35 second interval. Python does
+not generate or time-compress audio or video.
+
+The package contains the exact six-row CSV, challenge-local ScriptIR and
+VisualIR, repository Production IR, speaker and visual registries, a portable
+background map, template patch contract, manifest, runtime-map materializer,
+and verifier. Six prior real-media assets are mapped to six cue backgrounds;
+the path is the proven `Production IR bg -> bg_map -> patch-ymmp` adapter route.
+The style carrier remains `samples/palette.ymmp`, is never overwritten, and is
+used for the red/yellow speaker identities and carrier-native outline
+treatment. No base YMMP, patched YMMP, MP4, or review packet exists yet.
 
 This file intentionally contains no live task, thread, or host identifier.
