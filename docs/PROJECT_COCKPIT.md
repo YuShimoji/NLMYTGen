@@ -1,30 +1,30 @@
 # NLMYTGen Project Cockpit
 
-Project-State-ID: yukkuri-six-channel-reverse-benchmark-v1
-State-Revision: 2026-12-04.1
-Updated: 2026-12-04 JST
-Product-State: six-benchmarks-configured-reproduction-evidence-pending
-Product-Gate: six-complete-reference-evidence-sets
-Recommended-Next: prepare-b05-authorized-static-evidence-intake
-External-State: local-feature-branch
+Project-State-ID: nlmytgen-unified-restart-v1
+State-Revision: 2026-12-05.1
+Updated: 2026-12-05 JST
+Product-State: two-lines-unified-no-new-video-since-accepted-cut
+Product-Gate: one-mp4-rendered-on-this-terminal
+Recommended-Next: locate-ymm4-and-render-one-existing-route-mp4
+External-State: integration-branch-pushed-master-not-updated
 Development-Audio-Policy: static_only_and_silent
-Handoff-Branch: codex/yukkuri-six-benchmark-reverse-engineering-v1
+Handoff-Branch: integration/unify-benchmark-and-intake-lines
 Handoff-PR: none
-Required-Base: 543b46ee5f9dd1ced48ed48b912c23449652fa3f
+Required-Base: c9c5f4b
 Outcome-Commit: resolved-by-current-branch-tip
-Remote-Parity: 0/0 verified after handoff push on 2026-07-28 JST
-Tracked-Worktree: tracked state clean after handoff; ignored development environments preserved
+Remote-Parity: resolve from Git; see CONTINUATION.md
+Tracked-Worktree: see CONTINUATION.md
 
-短期正本は [runtime-state.md](runtime-state.md)、判断履歴は
+短期正本はルート直下の [CONTINUATION.md](../CONTINUATION.md)、判断履歴は
 [project-context.md](project-context.md)、三モードの機械可読結果は
 REGRESSION_INTEGRITY_2026-07-24.json
 です。
 
 ## いまの一文
 
-新紙幣pilotは、exact hashで受理されたstable internal cut、private evidenceを
-tempへ複製しない三モードgreenのRegression Integrity、Git checkoutだけで取得できる
-Python / Electron dependency authorityを持つ。
+2026-07-24 に分岐した A系統（G-28 ベンチマーク）と B系統（episode intake・cockpit GUI・
+Catalog P0・Electron 43.2.0）を 2026-12-05 に 1 本へ統合した。受理済みの動画は新紙幣の
+内部 cut だけで、次はこの端末で既存経路の MP4 を 1 本書き出すこと（`CONTINUATION.md`）。
 
 ## 判断に使える現在地
 
@@ -39,8 +39,7 @@ Python / Electron dependency authorityを持つ。
 | Workspace integrity | status / diff / cached diff全mode不変 | temp回収済み |
 | Copy boundary | Git-object tracked subtreeのみ | media/profile/local outputs 0 copy |
 | Python lock | tracked `uv.lock`、SHA-256 `40e64f...35d0` | manifest byte不変、locked sync pass |
-| GUI lock | tracked `gui/package-lock.json`、SHA-256 `81b060...4a73` | Electron 35.7.5 exact、`npm ci` pass |
-| GUI security | live audit direct high 1件 / 17 advisory path | 43.2.0は別major compatibility gate |
+| GUI lock | tracked `gui/package-lock.json` | Electron 43.2.0（B系統 `21194b6` で互換確認） |
 | Rights | 全素材未clearance | production/publication/upload false |
 
 ## Active design quarantine
@@ -54,16 +53,12 @@ rights、production、publicationの判断とは別clock。
 
 ## 次の入口
 
-`origin/codex/nlmytgen-dependency-lock-authority-v1`へfast-forward限定で
-同期し、`AGENTS.md` → `docs/REPO_LOCAL_RULES.md` → `docs/runtime-state.md`を読む。
-`uv sync --extra dev --locked`と`gui`での`npm ci --no-audit --no-fund`を使い、
-Electron 35.7.5をreadbackする。次laneはこのtracked baselineをrollback点にした
-Electron 43.2.0 compatibility auditである。major適用、accepted MP4の再render、
-creative再判断、rights判断はこのcheckpointに含まれない。
+`integration/unify-benchmark-and-intake-lines` を取得し、`AGENTS.md` →
+`docs/REPO_LOCAL_RULES.md` → `CONTINUATION.md` を読む。依存は README の locked 手順で導入する。
 
 ## 公開・実行境界
 
 human creative acceptanceはexact internal cutに限って完了した。rights、
 production、publication、upload、release、PR、merge、master integrationは未実施。
 YMM4、render、音声再生、system volume、dependency upgradeは今回動かしていない。
-lock trackingとlocked installは完了し、Electron security remediationは未完である。
+lock tracking と locked install は完了し、Electron は 43.2.0 へ更新済み。

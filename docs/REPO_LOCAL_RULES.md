@@ -30,7 +30,7 @@ NLMYTGen の通常再開で読む短い front-door。ここには毎回効く行
 - Do not ask broad questions when repo evidence can decide the next move. If a question is necessary, ask only the decision that changes the bottleneck.
 - Prefer assistant-owned mechanical closure: dry-run, readback, gap report, drift check, docs sync, or focused tests before asking for manual proof.
 - Do not request repeated YMM4 visual proof. Use it for first E2E, changed review surfaces, or final creative judgement.
-- Keep task-specific scars out of this file. Put lane-specific constraints in the relevant spec, registry, handoff artifact, or `runtime-state`.
+- Keep task-specific scars out of this file. Put lane-specific constraints in the relevant spec, registry, handoff artifact, or `CONTINUATION.md`.
 
 ## Git And Tests
 
@@ -38,7 +38,7 @@ NLMYTGen の通常再開で読む短い front-door。ここには毎回効く行
 - Stop before destructive operations, pushed-history rewrites, ambiguous large deletions, cross-repo publication, or explicit user prohibition.
 - For `src/`, `gui/`, or CLI contract changes, run the narrow relevant test first. The current full `uv run pytest` baseline has known generated-artifact/path drift and tracked-fixture side effects, so it is not a normal closeout gate until an explicit Integrity / Triage slice repairs it.
 - Use `NLMYTGEN_PYTEST_FULL=1 uv run pytest` only when subprocess/integration coverage is relevant.
-- Do not run pytest for docs-only or runtime-state-only edits unless the docs changed an executable contract.
+- Do not run pytest for docs-only or CONTINUATION.md-only edits unless the docs changed an executable contract.
 - Playwright and commit-history analysis are optional diagnostics, not default gates.
 
 ## Reporting Rule
