@@ -7,6 +7,6 @@
 最低限ここだけでも:
 
 - 通常はこの repo 以外は読まない・書かない。ユーザーが cross-project / 他 repo 作業を明示した場合は、その明示範囲だけ扱う。
-- 通常再開は **`docs/REPO_LOCAL_RULES.md`** → **`docs/runtime-state.md`**。`AGENTS.md` は入口確認だけ、`docs/ai/*.md` は該当 gate が必要なときだけ追加参照。
+- 通常再開は **`docs/REPO_LOCAL_RULES.md`** → **`CONTINUATION.md`**。`AGENTS.md` は入口確認だけ、`docs/ai/*.md` は該当 gate が必要なときだけ追加参照。
 - 略称は `ID（説明名）` 形式で書く。正本: `docs/ai/CORE_RULESET.md` §Terminology。制作工程の一覧は `docs/WORKFLOW.md`、自動化レイヤーは `docs/AUTOMATION_BOUNDARY.md` を参照。
 - 機械ガード: **`.claude/hooks/guardrails.py`**

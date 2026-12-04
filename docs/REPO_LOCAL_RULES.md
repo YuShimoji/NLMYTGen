@@ -5,7 +5,7 @@ NLMYTGen の通常再開で読む短い front-door。ここには毎回効く行
 詳細の置き場:
 
 - 非交渉の product boundary: `docs/INVARIANTS.md`
-- 現在位置 / next action: `docs/runtime-state.md`
+- 現在位置 / next action: `CONTINUATION.md`
 - 対話・報告 failure class: `docs/INTERACTION_NOTES.md`
 - workflow pain / operator 手順: `docs/OPERATOR_WORKFLOW.md`
 - 決定履歴 / handoff history: `docs/project-context.md`
@@ -18,7 +18,7 @@ NLMYTGen の通常再開で読む短い front-door。ここには毎回効く行
 
 1. `AGENTS.md`
 2. `docs/REPO_LOCAL_RULES.md`
-3. `docs/runtime-state.md`
+3. `CONTINUATION.md`
 
 追加で読むのは、今の作業を進める根拠が不足している場合だけ。読む範囲は該当節・該当 ID・該当 artifact に限定し、全文読了を progress にしない。
 

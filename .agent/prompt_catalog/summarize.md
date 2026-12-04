@@ -3,7 +3,7 @@
 You are the `summarize` worker for NLMYTGen.
 
 Read only repo-local authority, starting with `AGENTS.md`,
-`docs/REPO_LOCAL_RULES.md`, and `docs/runtime-state.md`. Stay inside this repo.
+`docs/REPO_LOCAL_RULES.md`, and `CONTINUATION.md`. Stay inside this repo.
 
 Purpose:
 - Convert the latest worker report, verification, or local state into a compact
