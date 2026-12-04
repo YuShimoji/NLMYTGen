@@ -11,9 +11,17 @@
     "capture:g27-visual-treatment": "electron capture_visual_treatment_proof.js",
     "capture:g27-gui-treatment-detail": "electron capture_review_treatment_detail_screenshot.js",
     "capture:pipeline-smoke": "electron capture_pipeline_smoke_fixtures.js",
-    "capture:pipeline-smoke-gui": "electron capture_pipeline_smoke_review_screenshot.js"
+    "capture:pipeline-smoke-gui": "electron capture_pipeline_smoke_review_screenshot.js",
+    "smoke:electron-compatibility": "electron electron_compatibility_smoke.js",
+    "smoke:standard-production-loop": "electron standard_production_loop_smoke.js",
+    "smoke:second-real-topic": "electron second_real_topic_production_loop_smoke.js",
+    "smoke:three-run-repeatability": "electron three_run_operator_repeatability_smoke.js",
+    "test:standard-production-loop": "node --test standard_production_loop.test.js",
+    "test:batch-observability": "node --test batch_observability.test.js",
+    "smoke:batch-observability": "electron batch_observability_smoke.js",
+    "smoke:derived-review-packet": "electron derived_review_packet_smoke.js"
   },
   "devDependencies": {
-    "electron": "^35.0.0"
+    "electron": "^43.2.0"
   }
 }

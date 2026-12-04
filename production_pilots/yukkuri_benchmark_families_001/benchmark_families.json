@@ -1,0 +1,173 @@
+{
+  "schema_version": "nlmytgen.yukkuri_benchmark_families.v1",
+  "registry_id": "yukkuri-benchmark-families-v1-20260804",
+  "created_at": "2026-08-04T00:00:00+09:00",
+  "purpose": "Six distinct public yukkuri explainer channels define observable format families for six original, local-only benchmark reproductions.",
+  "selection_rule": "Use only observable mechanics. Each reproduction must use an original script, original or independently licensed assets, and its own artifact identity.",
+  "no_copy_policy": {
+    "scripts": true,
+    "logos_and_branding": true,
+    "thumbnails": true,
+    "creator_audio_and_voice": true,
+    "creator_video_frames": true,
+    "creator_owned_illustrations": true
+  },
+  "authority": {
+    "local_production_authorized": true,
+    "publication_authorized": false,
+    "note": "The 2026-08-04 user direction authorizes building all six original local reproductions. It does not authorize public upload or publication."
+  },
+  "channels": [
+    {
+      "channel_id": "@YukkuriFudosan",
+      "channel_name": "ゆっくり不動産",
+      "official_channel_url": "https://www.youtube.com/c/%E3%82%86%E3%81%A3%E3%81%8F%E3%82%8A%E4%B8%8D%E5%8B%95%E7%94%A3",
+      "identity_evidence_url": "https://www.youtube.com/c/%E3%82%86%E3%81%A3%E3%81%8F%E3%82%8A%E4%B8%8D%E5%8B%95%E7%94%A3",
+      "identity_checked_at": "2026-08-04",
+      "format_family_id": "on_site_property_tour",
+      "observable_contract": {
+        "runtime_band_minutes": null,
+        "narration_model": "measure host narration and location-led explanation",
+        "chapter_model": "measure tour-order chapters",
+        "visual_grammar": "measure live property footage, detail inserts, and spatial orientation",
+        "subtitle_grammar": "measure title and explanatory subtitle hierarchy",
+        "asset_switching": "measure room-to-room and detail-cut cadence",
+        "audio_grammar": "measure narration, location sound, and music balance",
+        "pacing": "measurement_pending",
+        "source_attribution": "measure property facts and description-link practice",
+        "intro_outro": "measurement_pending"
+      },
+      "reproduction": {"status": "channel_identity_locked_measurement_pending", "artifact": null}
+    },
+    {
+      "channel_id": "UCrjLP0IHD136hUECbP91RlA",
+      "channel_name": "ゆっくり土建図鑑",
+      "official_channel_url": "https://www.youtube.com/channel/UCrjLP0IHD136hUECbP91RlA",
+      "identity_evidence_url": "https://www.youtube.com/channel/UCrjLP0IHD136hUECbP91RlA",
+      "identity_checked_at": "2026-08-04",
+      "format_family_id": "civil_engineering_case_explainer",
+      "observable_contract": {
+        "runtime_band_minutes": [8, 12],
+        "narration_model": "two-speaker dialogue: one role advances the case and the other tests mechanism, numbers, and consequences",
+        "chapter_model": "concrete question hook, hazard or need, system plan, construction constraint, mechanism and operation, observed effect, remaining risk, recap",
+        "visual_grammar": "original route maps, section diagrams, engineering-number cards, construction timeline, and consequence summary; no benchmark frames",
+        "subtitle_grammar": "two-line readable dialogue subtitles with dates, dimensions, flow, and level differences stated in speech",
+        "asset_switching": "one engineering thesis per chapter, with evidence-to-diagram transitions rather than decorative rapid cuts",
+        "audio_grammar": "YMM4 two-character TTS with no benchmark voice, audio, music, or effects",
+        "pacing": "question, mechanism, numeric evidence, and consequence cycle repeated across six visual chapters",
+        "source_attribution": "tracked claim registry points to primary public-agency sources; source media is not embedded",
+        "intro_outro": "visible infrastructure question at the opening and an ordered mechanism-plus-limit recap at the close"
+      },
+      "reproduction": {
+        "status": "local_viewable_verified",
+        "artifact": {
+          "artifact_id": "civil-arakawa-floodway-001-visual-v001",
+          "relative_path": "production_pilots/yukkuri_benchmark_families_001/episodes/civil_arakawa_floodway_001/local_outputs/civil_arakawa_floodway_001_visual_v001.mp4",
+          "sha256": "5bf11c0a9094ead8a8ef6a1f60576e32dd1b48b8497c0adea63d1660a23601b7",
+          "receipt": "production_pilots/yukkuri_benchmark_families_001/episodes/civil_arakawa_floodway_001/visual_carrier_render_receipt.json",
+          "human_acceptance": "unverified"
+        }
+      }
+    },
+    {
+      "channel_id": "UC3IF6Evuf_7ERtPTBz3R80Q",
+      "channel_name": "ゆっくり歴史解説チャンネル",
+      "official_channel_url": "https://www.youtube.com/channel/UC3IF6Evuf_7ERtPTBz3R80Q",
+      "identity_evidence_url": "https://www.youtube.com/channel/UC3IF6Evuf_7ERtPTBz3R80Q",
+      "identity_checked_at": "2026-08-04",
+      "format_family_id": "chronological_history_reconstruction",
+      "observable_contract": {
+        "runtime_band_minutes": null,
+        "narration_model": "bounded authoring contract: two-speaker dialogue in which one role advances the chronology and the other tests causes, date transitions, and institutional consequences",
+        "chapter_model": "concrete present-day question, precondition, international turning point, domestic ordinance, implementation, later scope change, present-day consequence, ordered recap",
+        "visual_grammar": "original date cards, map and meridian diagrams, ordinance cards, and before-after institutional summaries; no benchmark frames",
+        "subtitle_grammar": "two-line readable dialogue subtitles with years, ordinance numbers, longitude, and effective dates stated in speech",
+        "asset_switching": "one causal or chronological thesis per chapter, with explicit date transitions rather than decorative rapid cuts",
+        "audio_grammar": "YMM4 two-character TTS with no benchmark voice, audio, music, or effects",
+        "pacing": "question, dated event, reason, and consequence cycle across seven chronological chapters",
+        "source_attribution": "tracked claim registry points to public institutional sources; source media is not embedded",
+        "intro_outro": "present-day meridian question at the opening and an ordered rule-change-plus-present-system recap at the close"
+      },
+      "reproduction": {"status": "channel_identity_locked_measurement_pending", "artifact": null}
+    },
+    {
+      "channel_id": "UCtqkH0qlWFfa06nsxeOeshw",
+      "channel_name": "ゆっくり宇宙教室",
+      "official_channel_url": "https://www.youtube.com/channel/UCtqkH0qlWFfa06nsxeOeshw",
+      "identity_evidence_url": "https://www.youtube.com/channel/UCtqkH0qlWFfa06nsxeOeshw",
+      "identity_checked_at": "2026-08-04",
+      "format_family_id": "science_concept_ladder",
+      "observable_contract": {
+        "runtime_band_minutes": [8, 12],
+        "narration_model": "two-speaker question-and-answer concept ladder",
+        "chapter_model": "hook, unit, near scale, solar scale, interstellar scale, galactic scale, implication, recap",
+        "visual_grammar": "original scale diagrams, labeled cards, and numeric comparisons; no benchmark frames",
+        "subtitle_grammar": "two-line readable subtitles with numeric emphasis",
+        "asset_switching": "one visual thesis per dialogue beat, grouped by scale",
+        "audio_grammar": "YMM4 two-character TTS; no benchmark audio or voice copy",
+        "pacing": "approximately one question-answer beat every 15 to 25 seconds",
+        "source_attribution": "source card and review manifest list primary institutional references",
+        "intro_outro": "question hook, ordered recap, and explicit close"
+      },
+      "reproduction": {
+        "status": "local_viewable_verified",
+        "artifact": {
+          "artifact_id": "science-light-distance-001-visual-v002",
+          "relative_path": "production_pilots/yukkuri_benchmark_families_001/episodes/science_light_distance_001/local_outputs/science_light_distance_001_visual_v002.mp4",
+          "sha256": "472f54ab5048d42be18628f716e0182af0dd298a8aca51791e951d67746a93ef",
+          "receipt": "production_pilots/yukkuri_benchmark_families_001/episodes/science_light_distance_001/visual_carrier_render_receipt.json",
+          "human_acceptance": "unverified"
+        }
+      }
+    },
+    {
+      "channel_id": "@yukkuri_sainan",
+      "channel_name": "ゆっくり災難資料館〖裏〗",
+      "official_channel_url": "https://www.youtube.com/@yukkuri_sainan",
+      "identity_evidence_url": "https://www.youtube.com/@yukkuri_sainan",
+      "identity_checked_at": "2026-08-04",
+      "format_family_id": "incident_reconstruction_and_lessons",
+      "observable_contract": {
+        "runtime_band_minutes": null,
+        "narration_model": "measure dialogue-led incident reconstruction",
+        "chapter_model": "measure conditions, timeline, failure chain, outcome, and lessons",
+        "visual_grammar": "measure route diagrams, object cutaways, chronology cards, and safety summaries",
+        "subtitle_grammar": "measure time, casualty, cause, and lesson emphasis",
+        "asset_switching": "measure tension and evidence transition cadence",
+        "audio_grammar": "measure narration, restrained effects, and background music balance",
+        "pacing": "measurement_pending",
+        "source_attribution": "measure event-source and uncertainty presentation",
+        "intro_outro": "measurement_pending"
+      },
+      "reproduction": {"status": "channel_identity_locked_measurement_pending", "artifact": null}
+    },
+    {
+      "channel_id": "UC_kiSblCnh6A_kFsEcB7JfQ",
+      "channel_name": "三崎律日/Alt F4",
+      "official_channel_url": "https://www.youtube.com/channel/UC_kiSblCnh6A_kFsEcB7JfQ",
+      "identity_evidence_url": "https://www.youtube.com/watch?v=r4kQhsYI6B0",
+      "identity_checked_at": "2026-08-04",
+      "format_family_id": "source_critical_book_document_analysis",
+      "observable_contract": {
+        "runtime_band_minutes": null,
+        "narration_model": "measure dialogue-led source-critical analysis",
+        "chapter_model": "measure document context, contents, claims, critique, and legacy",
+        "visual_grammar": "measure book imagery, quotations, diagrams, and source cards",
+        "subtitle_grammar": "measure quotation, title, author, and caveat hierarchy",
+        "asset_switching": "measure source-to-commentary transition cadence",
+        "audio_grammar": "measure narration and background music balance",
+        "pacing": "measurement_pending",
+        "source_attribution": "measure bibliography, quotation, and correction practice",
+        "intro_outro": "measurement_pending"
+      },
+      "reproduction": {"status": "channel_identity_locked_measurement_pending", "artifact": null}
+    }
+  ],
+  "current_gate": {
+    "status": "CONTINUE",
+    "completed": "Six channel identities and six distinct format-family contracts are locked and machine validated. Science and civil engineering each have an original local-viewable reproduction with an exact successor YMMP/MP4 receipt, unchanged voice/subtitle sequence, full decode, and sampled-frame readbacks.",
+    "next_slice": "Keep the exact science and civil successors pending artifact-bound human review, while measuring and authoring the chronological-history family on a separate original artifact identity.",
+    "local_production_authorized": true,
+    "publication_authorized": false
+  }
+}

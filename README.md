@@ -183,6 +183,31 @@ python -m src.cli.main build-csv transcript.txt --unlabeled --merge-consecutive 
 python -m src.cli.main build-csv file1.txt file2.txt file3.txt --speaker-map Host1=れいむ,Host2=まりさ
 ```
 
+## ランタイム診断と private artifact 検証
+
+別端末では、依存関係を tracked lock から復元した後に次の read-only doctor を使う。
+
+```powershell
+uv run python -m src.cli.main doctor-runtime --profile all --deep --format json
+```
+
+profile は `code`（Python / Node / Electron / Git）、`review`（受理済みMP4）、
+`render`（YMM4 / media tool / source project / 9素材）、`regenerate`
+（render基盤 / manifest / provenance / 既存episode pipeline）を独立に判定する。
+`--require-profile code` のように指定した場合だけ、そのprofileがreadyでなければ
+終了コード1になる。通常の `all` はprivate data不在をcode regressionにしない。
+
+受領候補を検査するときは `--artifact-root <staging-root>` を追加する。versioned
+contractに対して相対path、SHA-256、既存destination衝突を検証し、提案先だけを返す。
+doctorはprivate bytesのcopy、上書き、削除、展開、YMM4起動、render、再生を行わない。
+profileがreadyでない場合は、JSONの`blocking_checks`と`consumer_effect`を読む。
+`code`はtracked lockから依存を復元してGitをcleanにし、private profileはnamed
+recipientと別途のtransfer authorityを確定してから不足artifactを用意する。
+
+詳細な結果と境界は
+[`RUNTIME_DOCTOR_PRIVATE_INGEST_2026-07-25.md`](docs/verification/RUNTIME_DOCTOR_PRIVATE_INGEST_2026-07-25.md)
+を参照する。
+
 ## 開発環境とテスト
 
 このリポジトリは `uv` を推奨する。`pytest` は `pyproject.toml` の
@@ -191,15 +216,17 @@ optional `dev` にあるため、開発 checkout では extra を明示する。
 
 ```bash
 uv sync --extra dev --locked
-(cd gui && npm ci --no-audit --no-fund)
+npm --prefix gui ci
+npm --prefix gui ls --depth=0
+node -p "require('./gui/node_modules/electron/package.json').version"
 uv run python scripts/check_project_state_sync.py
 ```
 
 manifest を意図的に変更する slice だけが対応する lock を更新し、manifest と lock を
 同じ commit で review する。通常の drift check は `uv lock --check` と
 `cd gui && npm ci --dry-run --ignore-scripts --no-audit --no-fund` を使う。
-後者の readback で Electron は 35.7.5 のままでなければならず、major 更新は別の
-互換性検証 slice とする。
+GUI の現行 lock は Electron 43.2.0 を解決する（35.7.5 からの major 更新と互換確認は
+commit `21194b6`、テストは `tests/test_electron_43_compatibility_contract.py`）。
 
 状態面を変更したときは上記 checker を明示的に実行すると、runtime と cockpit の
 共有フィールド、更新日、README からの導線を検査できる。自動 Stop hook ではない。

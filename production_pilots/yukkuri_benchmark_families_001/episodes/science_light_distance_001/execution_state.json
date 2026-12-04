@@ -1,0 +1,110 @@
+{
+  "schema_version": "nlmytgen.yukkuri_episode_execution_state.v1",
+  "episode_id": "science-light-distance-001",
+  "updated_at": "2026-08-05T01:11:59+09:00",
+  "state": "local_viewable_verified_human_review_pending",
+  "completed": {
+    "benchmark_surface_measurement": true,
+    "original_script": true,
+    "source_registry": true,
+    "yymm4_import_csv": true,
+    "registry_validation": true,
+    "focused_tests": true,
+    "target_csv_imported": true,
+    "timeline_items_added": true,
+    "yymm4_project_saved": true,
+    "yymm4_render_completed": true,
+    "full_media_decode": true,
+    "sampled_frame_review": true,
+    "original_visual_carrier_plan": true,
+    "deterministic_visual_carrier_build": true,
+    "successor_ymmp_written": true,
+    "source_voice_sequence_preserved": true,
+    "successor_yymm4_render_completed": true,
+    "successor_full_media_decode": true,
+    "successor_sampled_frame_review": true
+  },
+  "csv_receipt": {
+    "path": "yymm4_import.csv",
+    "tracked": false,
+    "generation_command": "uv run --offline --no-sync python -m src.cli.main build-csv production_pilots/yukkuri_benchmark_families_001/episodes/science_light_distance_001/script.txt -o production_pilots/yukkuri_benchmark_families_001/episodes/science_light_distance_001/yymm4_import.csv --speaker-map 'スピーカー1=ゆっくり霊夢,スピーカー2=ゆっくり魔理沙' --max-lines 2 --chars-per-line 34 --balance-lines --reflow-v2 --stats",
+    "row_count": 92,
+    "speaker_counts": {
+      "ゆっくり霊夢": 54,
+      "ゆっくり魔理沙": 38
+    },
+    "sha256": "67d533d99beb9a7020b806152ec828c7d5c63af1287e462123c93b3dec098aa4"
+  },
+  "yymm4_observation": {
+    "version": "4.54.0.1",
+    "launched": true,
+    "target_csv_imported": true,
+    "timeline_items_added": true,
+    "playback_started": false,
+    "render_started": true,
+    "render_completed": true,
+    "timeline_duration": "00:05:30.11",
+    "timeline_frame_count": 19807,
+    "pre_existing_unsaved_script_title": "台本編集 / 不動産DX_魔法の鍵とキュレーション_ymm4.csv*",
+    "pre_existing_unsaved_script_saved": true,
+    "pre_existing_unsaved_script_discarded": false,
+    "pre_existing_unsaved_script_overwritten": true,
+    "pre_existing_script_saved_path": "samples/不動産DX_魔法の鍵とキュレーション_ymm4.csv",
+    "pre_existing_script_original_sha256": "04846b1018f90f8c6546531772dc347c6f09eccd199e5b84d6368a8431e31085",
+    "pre_existing_script_saved_sha256": "51fea06265ffbb91f980ea5b7c1ac393be378d692a2805069d7a1f325ef5c31c",
+    "pre_existing_script_original_bytes_backed_up": true,
+    "pre_existing_script_backup_location": "local_outputs/operator_safety_20260804/candidate_4_original.csv",
+    "isolated_empty_window_created": true
+  },
+  "local_render_receipt": {
+    "receipt_path": "local_render_receipt.json",
+    "project_path": "local_outputs/science_light_distance_001.ymmp",
+    "project_sha256": "bd88943605c27a3a2b843978f3da0e77cba00794b3d5281fd9a4b89767323f7c",
+    "video_path": "local_outputs/science_light_distance_001.mp4",
+    "video_sha256": "95165c94ef9394306c7784529d92b8735711c197c6087499a2c60892c83493e6",
+    "full_decode_passed": true,
+    "playable_baseline": true,
+    "benchmark_reproduction_complete": false
+  },
+  "visual_carrier_render_receipt": {
+    "receipt_path": "visual_carrier_render_receipt.json",
+    "project_path": "local_outputs/science_light_distance_001_visual_v002.ymmp",
+    "project_sha256": "0e19982f7dbf7940b706feb24a332a376b530d1aba37d327d0b5ecc9920ea154",
+    "video_path": "local_outputs/science_light_distance_001_visual_v002.mp4",
+    "video_sha256": "472f54ab5048d42be18628f716e0182af0dd298a8aca51791e951d67746a93ef",
+    "voice_and_subtitle_sequence_identical": true,
+    "full_decode_passed": true,
+    "local_viewable_verified": true,
+    "human_acceptance": "unverified"
+  },
+  "visual_review": {
+    "sample_times_seconds": [
+      2,
+      90,
+      210,
+      320
+    ],
+    "subtitles_readable": true,
+    "visual_carrier_present": true,
+    "black_only_samples": 0,
+    "layout_watchpoint": "At 90 seconds, the lower edge of the background label for Earth sits close to the carrier explanation band.",
+    "result": "MECHANICAL_VIEWABLE_PASS_HUMAN_REVIEW_PENDING"
+  },
+  "resume_gate": {
+    "status": "CONTINUE",
+    "next_action": "Park this exact successor for artifact-bound human review in the Storage FB task, and continue family-two measurement on a separate artifact identity unless review requests an immediate bounded repair.",
+    "do_not": [
+      "discard the unrelated unsaved script",
+      "stage or commit the unrelated saved sample CSV",
+      "infer human acceptance from the mechanical viewable pass",
+      "overwrite the baseline or successor artifacts in place",
+      "publish or upload the local artifact"
+    ]
+  },
+  "authority": {
+    "local_production_authorized": true,
+    "human_acceptance": "unverified",
+    "production_authorized": false,
+    "publication_authorized": false
+  }
+}

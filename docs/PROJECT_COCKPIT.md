@@ -43,11 +43,14 @@ Python / Electron dependency authorityを持つ。
 | GUI security | live audit direct high 1件 / 17 advisory path | 43.2.0は別major compatibility gate |
 | Rights | 全素材未clearance | production/publication/upload false |
 
-Accepted carrier:
-`production_pilots/yukkuri_newsroom_content_spine_002/external_editorial_input/new_banknote_security_notebooklm_001/auto_video_runs/new_banknote_real_media_review_v1/internal_review_real_media.mp4`
+## Active design quarantine
 
-Acceptance receipt:
-`production_pilots/yukkuri_newsroom_content_spine_002/external_editorial_input/new_banknote_security_notebooklm_001/auto_video_pipeline/human_real_media_cut_acceptance_receipt.json`
+`food_expiry_full_episode_review_bundle_v1`の背景systemは
+`NLMYTGEN-FEL-FULL-DQ-ALL-TEXT-RAPID-SWITCH-20260728-01`でactive quarantine。
+4 cueすべてがreadable document text中心で、短い切替とsubtitleが同時reading
+taskを作るため、全編がaudiovisual explanationではなくtext surfaceの連続になる。
+release / supersession evidenceはない。cue_002 portable bundle、canonical content、
+rights、production、publicationの判断とは別clock。
 
 ## 次の入口
 

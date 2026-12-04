@@ -10,7 +10,9 @@
   <header>
     <h1>NLMYTGen</h1>
     <nav>
-      <button class="tab active" data-tab="csv">CSV 変換</button>
+      <button class="tab active" data-tab="standard">自動動画生成</button>
+      <button class="tab" data-tab="batch">バッチ実行</button>
+      <button class="tab" data-tab="csv">CSV 変換</button>
       <button class="tab" data-tab="production">演出適用</button>
       <button class="tab" data-tab="review">デザインレビュー</button>
       <button class="tab" data-tab="scoring">品質診断</button>
@@ -59,8 +61,237 @@
       <p id="wizard-main-context-body" class="wizard-main-context-body"></p>
     </div>
     <div class="main-tab-scroll">
+    <!-- 標準自動制作ループ -->
+    <section id="tab-standard" class="tab-content active" aria-labelledby="standard-loop-title">
+      <div class="standard-loop">
+        <div class="standard-loop-heading">
+          <h2 id="standard-loop-title">NLMYTGen Cockpit</h2>
+          <p>current artifactを開き、現在完成地点とblockerを確認して、許可されたproject-owned pathだけへ進みます。</p>
+        </div>
+
+        <section class="standard-step standard-current-basis" id="standard-step-basis">
+          <h3><span aria-hidden="true">1.</span> 現行 intake</h3>
+          <p id="standard-basis-status" role="status">現行 authority を確認中…</p>
+          <dl class="standard-cockpit-facts">
+            <div><dt>Current artifact</dt><dd id="standard-cockpit-artifact">確認中</dd></div>
+            <div><dt>SHA-256</dt><dd id="standard-cockpit-artifact-sha">確認中</dd></div>
+            <div><dt>現在完成地点</dt><dd id="standard-cockpit-completion">確認中</dd></div>
+            <div><dt>Blocker</dt><dd id="standard-cockpit-blocker">確認中</dd></div>
+            <div><dt>次のproject-owned path</dt><dd id="standard-cockpit-next-path">確認中</dd></div>
+          </dl>
+          <div class="standard-control-row standard-cockpit-actions">
+            <button type="button" id="btn-standard-open-basis" disabled>Current artifactを開く</button>
+            <button type="button" id="btn-standard-enter-intake" disabled>viewer outcome 一件へ進む</button>
+            <span id="standard-cockpit-route-status" role="status">artifact未確認</span>
+          </div>
+          <details id="standard-cockpit-artifact-preview" class="standard-cockpit-artifact-preview" hidden>
+            <summary>現行 authority projection（read-only）</summary>
+            <pre id="standard-cockpit-artifact-content"></pre>
+          </details>
+          <div class="standard-basis-columns">
+            <div>
+              <h4>Evidence / Rule で閉じた判断</h4>
+              <ul id="standard-basis-closed" class="standard-basis-list"><li>確認中</li></ul>
+            </div>
+            <div>
+              <h4>人に残る判断</h4>
+              <p id="standard-basis-question" tabindex="-1">確認中</p>
+              <ol id="standard-basis-options" class="standard-basis-list"><li>確認中</li></ol>
+            </div>
+            <div>
+              <h4>旧様式として退役</h4>
+              <ul id="standard-basis-retired" class="standard-basis-list"><li>確認中</li></ul>
+            </div>
+          </div>
+          <p id="standard-basis-next" class="standard-boundary">この画面は current basis の read-only projection です。</p>
+        </section>
+
+        <section class="standard-step" id="standard-step-episode">
+          <h3><span aria-hidden="true">2.</span> エピソード</h3>
+          <div class="standard-control-row">
+            <button type="button" id="btn-standard-accepted-manifest" disabled>旧採用エピソード（履歴のみ）</button>
+            <button type="button" id="btn-standard-select-manifest" disabled>マニフェストを選択</button>
+          </div>
+          <p id="standard-manifest-path" class="standard-path">未選択</p>
+          <div class="standard-run-id-control">
+            <label for="standard-run-id">実行ID</label>
+            <input
+              type="text"
+              id="standard-run-id"
+              maxlength="80"
+              autocomplete="off"
+              spellcheck="false"
+              disabled
+            >
+            <span id="standard-run-id-status" role="status">マニフェスト読込後に設定できます。</span>
+          </div>
+          <dl id="standard-episode-summary" class="standard-facts">
+            <div><dt>エピソード</dt><dd>未読込</dd></div>
+            <div><dt>構成</dt><dd>—</dd></div>
+            <div><dt>出力</dt><dd>—</dd></div>
+          </dl>
+        </section>
+
+        <section class="standard-step" id="standard-step-runtime">
+          <h3><span aria-hidden="true">3.</span> 実行環境</h3>
+          <div class="standard-control-row">
+            <button type="button" id="btn-standard-doctor">実行環境を確認</button>
+            <span id="standard-readiness-summary" role="status">未確認</span>
+          </div>
+          <ul id="standard-profile-list" class="standard-status-list" aria-label="実行環境プロファイル">
+            <li>code: 未確認</li>
+            <li>review: 未確認</li>
+            <li>render: 未確認</li>
+            <li>regenerate: 未確認</li>
+          </ul>
+        </section>
+
+        <section class="standard-step" id="standard-step-content">
+          <h3><span aria-hidden="true">4.</span> 生成内容</h3>
+          <p id="standard-protected-summary">保護入力は未確認です。</p>
+          <details>
+            <summary>保護入力と境界を表示</summary>
+            <pre id="standard-protected-details" class="standard-log">—</pre>
+          </details>
+          <div class="standard-control-row">
+            <button type="button" id="btn-standard-dry-run" disabled>書き込みなしで工程を確認</button>
+            <span id="standard-dry-run-status">未実行</span>
+          </div>
+        </section>
+
+        <section class="standard-step" id="standard-step-run">
+          <h3><span aria-hidden="true">5.</span> 実行</h3>
+          <p class="standard-boundary">実行対象は内部レビュー用です。公開・外部アップロード・権利承認は別の判断です。</p>
+          <div class="standard-control-row">
+            <button type="button" id="btn-standard-start" class="primary" disabled>内部レビュー動画を生成</button>
+            <button type="button" id="btn-standard-cancel" disabled>実行を取り消す</button>
+            <span id="standard-job-status" role="status">待機中</span>
+          </div>
+          <pre id="standard-job-log" class="standard-log" aria-label="生成ログ">ログはまだありません。</pre>
+        </section>
+
+        <section class="standard-step" id="standard-step-result">
+          <h3><span aria-hidden="true">6.</span> 結果</h3>
+          <p id="standard-result-summary">生成結果は未確認です。</p>
+          <div class="standard-control-row">
+            <button type="button" id="btn-standard-open-output" disabled>出力フォルダを開く</button>
+            <button type="button" id="btn-standard-open-receipt" disabled>検証結果を開く</button>
+          </div>
+          <pre id="standard-result-details" class="standard-log">—</pre>
+        </section>
+      </div>
+    </section>
+
+    <!-- Bounded factory queue batch -->
+    <section id="tab-batch" class="tab-content" aria-labelledby="batch-loop-title">
+      <div class="batch-loop">
+        <div class="batch-loop-heading">
+          <h2 id="batch-loop-title">バッチ実行</h2>
+          <p id="batch-primary-guidance" role="status">Queue と Change Set を確認し、実行計画を作成してください。</p>
+        </div>
+
+        <section class="batch-step" id="batch-step-inputs">
+          <h3><span aria-hidden="true">1.</span> Queue / Change Set</h3>
+          <div class="batch-source-row">
+            <div>
+              <span class="batch-field-label">Queue</span>
+              <strong id="batch-queue-path">未読込</strong>
+            </div>
+            <button type="button" id="btn-batch-select-queue">Queue を選択</button>
+          </div>
+          <div class="batch-source-row">
+            <div>
+              <span class="batch-field-label">Change Set</span>
+              <strong id="batch-change-set-path">未読込</strong>
+            </div>
+            <button type="button" id="btn-batch-select-change-set">Change Set を選択</button>
+          </div>
+          <details class="batch-technical-details">
+            <summary>入力 identity</summary>
+            <pre id="batch-input-identities" class="standard-log">未読込</pre>
+          </details>
+        </section>
+
+        <section class="batch-step" id="batch-step-plan">
+          <h3><span aria-hidden="true">2.</span> Execution Plan</h3>
+          <div class="standard-control-row">
+            <button type="button" id="btn-batch-plan" class="primary">実行計画を確認</button>
+            <span id="batch-plan-status" role="status">未確認</span>
+          </div>
+          <dl class="batch-plan-facts">
+            <div><dt>Plan</dt><dd id="batch-plan-identity">—</dd></div>
+            <div><dt>Package</dt><dd id="batch-package-count">—</dd></div>
+            <div><dt>変更対象</dt><dd id="batch-mutation-count">—</dd></div>
+            <div><dt>次の操作</dt><dd id="batch-next-action">実行計画を確認</dd></div>
+          </dl>
+        </section>
+
+        <section class="batch-step" id="batch-step-packages">
+          <h3><span aria-hidden="true">3.</span> Package States</h3>
+          <div class="batch-table-wrap">
+            <table class="batch-table">
+              <thead>
+                <tr>
+                  <th scope="col">Package</th>
+                  <th scope="col">Lifecycle</th>
+                  <th scope="col">Decision</th>
+                  <th scope="col">Operation</th>
+                  <th scope="col">Authority</th>
+                  <th scope="col">Execution</th>
+                  <th scope="col">理由 / 再開</th>
+                </tr>
+              </thead>
+              <tbody id="batch-package-rows">
+                <tr><td colspan="7">実行計画は未確認です。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="batch-step" id="batch-step-authority">
+          <h3><span aria-hidden="true">4.</span> Authority and Start</h3>
+          <p id="batch-authority-status">権限状態は実行計画の確認後に表示します。</p>
+          <div class="standard-control-row">
+            <button type="button" id="btn-batch-execute" class="primary" disabled>バッチを実行</button>
+            <button type="button" id="btn-batch-select-authority">Authority を選択</button>
+            <span id="batch-authority-path">未選択</span>
+          </div>
+          <details class="batch-technical-details">
+            <summary>権限と実行境界</summary>
+            <pre id="batch-authority-details" class="standard-log">plan-only と no-op は authority を消費しません。</pre>
+          </details>
+        </section>
+
+        <section class="batch-step" id="batch-step-journal">
+          <h3><span aria-hidden="true">5.</span> Journal / Recovery</h3>
+          <p id="batch-journal-status">Journal は未選択です。</p>
+          <div class="standard-control-row">
+            <button type="button" id="btn-batch-select-journal">Journal を開く</button>
+            <button type="button" id="btn-batch-open-recent">直近の Journal を開く</button>
+            <button type="button" id="btn-batch-resume" disabled>安全な位置から再開</button>
+            <button type="button" id="btn-batch-cancel" disabled>実行を取り消す</button>
+          </div>
+          <dl class="batch-plan-facts">
+            <div><dt>Prefix</dt><dd id="batch-journal-prefix">—</dd></div>
+            <div><dt>Events</dt><dd id="batch-journal-events">—</dd></div>
+            <div><dt>Resume</dt><dd id="batch-resume-state">—</dd></div>
+          </dl>
+          <pre id="batch-job-log" class="standard-log" aria-label="バッチ実行ログ">ログはまだありません。</pre>
+        </section>
+
+        <section class="batch-step" id="batch-step-result">
+          <h3><span aria-hidden="true">6.</span> Result</h3>
+          <p id="batch-result-summary" role="status">結果は未確認です。</p>
+          <details class="batch-technical-details" id="batch-result-action">
+            <summary id="btn-batch-result-details">実行結果の詳細</summary>
+            <pre id="batch-result-details" class="standard-log">—</pre>
+          </details>
+        </section>
+      </div>
+    </section>
+
     <!-- CSV 変換タブ -->
-    <section id="tab-csv" class="tab-content active">
+    <section id="tab-csv" class="tab-content">
       <div id="wizard-anchor-csv-input" class="wizard-step-anchor">
       <div id="drop-zone" class="drop-zone">
         <p>台本 .txt をここにドラッグ&ドロップ</p>
@@ -450,6 +681,7 @@
     <span id="status">Ready</span>
   </footer>
 
+  <script src="batch_renderer.js"></script>
   <script src="renderer.js"></script>
 </body>
 </html>

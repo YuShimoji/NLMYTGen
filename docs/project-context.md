@@ -1,6 +1,363 @@
 # Project Context — NLMYTGen
 
-## 現在の監修AIハンドオフ（2026-07-28 JST・portable dependency authority）
+現在の状態はルート直下の `CONTINUATION.md` を正とする。以下は 2026-07-24 に分岐した A系統・B系統の判断履歴で、2026-12-05 に統合した。
+
+## 監修AIハンドオフ（2026-08-11 JST・B系統・history root-cause repaired proof）
+
+- human rejectionにより、29.616016秒の旧S2×V1 MP4
+  `F4CB1D53...3202B`とYMMP `3419E493...F0E7`を
+  `INVALID_IMPLEMENTATION_NEGATIVE_CONTROL`へ固定した。旧selection packetの
+  `ADOPT / REVISE / RETURN`は失効し、再使用しない。
+- root causeは、7つのsource VoiceItemと6つのvolume-zero VoiceItemがともに
+  `JimakuVisibility=UseCharacterSetting`だった字幕二重化、約0.83秒の規則的な
+  slot末尾無音、1つのNatural Earth TIFFを3 shotとして数えたtransform-only cutである。
+- 新proofはVoiceItem 0、AudioItem 2、意味単位TextItem 6、物理sourceの異なる
+  ImageItem 3へ再構成した。YMM4 4.55.1.0公式`--encode`の出力は
+  29.616016秒、37,350,703 bytes、SHA-256
+  `3FD5FDE2...5D288`。ffprobe、1777-frame readback、全video/audio decode、
+  1080p/480x270 frame確認はPASS。
+- visual sourceはNatural Earth、明石市天文町の日本標準時子午線標柱写真
+  （Fujitani Yoshihide、CC BY-SA 4.0）、NASA SVS day/night stillの3件。
+  exact bytes、SHA、license、派生方法はignored proof receiptに保持する。
+- 状態は`PROOF_VALID_FOR_HUMAN_REVIEW`。技術PASSからcreative acceptance、
+  production、rights clearance、delivery、publicationを推論しない。次は新proofだけを
+  29.616秒全尺で人間比較し、旧negative controlを候補へ戻さない。
+
+## 現在の監修AIハンドオフ（2026-08-09 JST・visual/subtitle method rejection）
+
+この節がbenchmark-family laneの現在の再開地点である。human reviewにより、
+science / civil / historyで用いた生成SVG visual methodと、history renderの字幕方式を
+不採用とした。旧節のhash、decode、YMM4生成、frame readbackは失敗経路の技術証拠として
+のみ保持し、creative acceptanceや再利用authorityへ昇格させない。
+
+- **visual rejection**: コード、LLM、自動処理で生成したSVGを、主要映像、背景、
+  書割、static carrier、説明カード、PNG化した派生物として使用しない。抽象的で
+  何を表すか判別しにくく、実用性がないため。science / civil / historyの既存
+  SVG-derived renderは採用候補から除外する。
+- **subtitle rejection**: history字幕は、改行が意味の塊を保たず、字幕ページが
+  変わるたびに発話が不自然に途切れ、既存の完成済み字幕設定も継承していない。
+  overflow、表示幅、frame sample、decodeのPASSではこの拒否を解消できない。
+- **required replacement**: S-0の完成済みYMM4 project templateからsubtitle style、
+  position、font、wrap、character settingを継承し、B-15〜B-17の意味単位reflowを
+  実テンプレート条件で適用する。blank/default projectから作り直さない。
+- **next product action**: rejected artifactを上書きせず、authority-boundで認識可能な
+  non-SVG visual routeと完成subtitle templateを使う短いhistory representative sliceを
+  別identityで作る。承認済みvisual routeが無ければproxyを生成せず、exact候補を
+  一問のhuman visual-method decisionへ返す。
+- **reframe execution result**: `NLM-HISTORY-NONSVG-SUBTITLE-REFRAME-001`は
+  `samples/palette.ymmp`を完成S-0 templateとしてbyte-identicalに複製し、
+  `samples/production.ymmp`との2 character subtitle-setting一致を確認した。
+  history短尺は16の完全文pageへ再構成し、WPF実測最大905.08px / 安全上限940px、
+  parsed input/output完全一致。幅だけで作った28-page版は単語・依存関係を切るためFAIL。
+- **visual decision**: history専用でprovenanceが完結したnon-SVG local mediaは0件。
+  NICT / NAOJ / 明石市の既存source entryへ権利確認済み公式静止画を1点ずつ束縛する
+  documentary chronologyを第一推奨とする。human authorizationとexact still bytesが
+  到着するまでYMMP import、MP4 render、network取得は行わない。
+
+根拠: current human rejection + `docs/INVARIANTS.md` UX / Algorithmic Invariants +
+`docs/AUTOMATION_BOUNDARY.md` S-0 template inheritance + `docs/FEATURE_REGISTRY.md` B-15〜B-17
+
+## 現在の監修AIハンドオフ（2026-07-27 JST・Portable Review Bundle）
+
+（A系統の 2026-07-28 時点の再開地点。現在は `CONTINUATION.md`。）exact source
+`3556c8b73e635f87d867a0003cf4187b19075e88`から
+`codex/nlmytgen-portable-review-bundle-v1`を作成し、ignored repo-local packetを
+repository-independent review artifactへ変換した。
+
+- **source preservation**: Food Expiry `cue_002` packet 5 filesをtracked receipt /
+  manifestへexactに束縛。SHA / size / mtime mismatch 0、regeneration / mutation 0。
+- **contracts**: `nlmytgen.portable_review_bundle.v1`と
+  `nlmytgen.review_bundle_recipient_open.v1`。transport、identity、machine-open、
+  human-open、content decision、rights/production/publicationを別clockにした。
+- **accepted bundle**: 10 files、offline `index.html`、directory / ZIP semantic
+  identity `5bdb52e0...63287`、archive SHA `cba54b31...28ca`。
+  independent assembly 2回とZIP bytesは一致。
+- **path/media**: absolute/traversal/duplicate/symlink/hardlink/encrypted/
+  executable/nested archive 0。H.264/AAC full decodeとPNG 2/2 decode pass。
+- **isolated transport**: absent destinationへZIPをbyte-exact copy/extract。
+  archive mismatch 0、repository lookup/private source copy/overwrite/external
+  transfer 0。tracked evidenceはsanitized recipient IDだけ。
+- **machine-open**: Electron 43.2.0 hidden 1280×720。PNG 2/2、video metadata、
+  10/10 focus、external reference/request 0、console/load error 0、playback/
+  audio output 0、overflow 0。temporary recipient/profileとowned process residue 0。
+- **state clocks**: `transport=completed`、`identity_check=valid`、
+  `machine_open=verified`、`human_open=unverified`、
+  `content_decision=none`、`delivery_complete=false`。
+- **tracked-only**: schemas、builder、descriptor、machine receiptはvalidate。
+  private packet/bundle不在のbuildはexit 1 / `source_bundle_unavailable`で、
+  regeneration、YMM4、render、network、private copy 0。
+- **tests**: portable 18、cue-review regression 21、compile、directory/ZIP、
+  media/image、transport、machine-open、tracked-only、JSON/Markdown/HTML、
+  state sync、diff check pass。canonical Regression Integrityはoutcome commit後
+  に一度だけ実行する。
+- **state**:
+  `repository-independent-versioned-review-bundle-with-recipient-open-contract`。
+  content-thread completionから独立したtechnical deliveryを維持する。
+- **next action**: multi-bundle recipient registry/ingestを作り、
+  `bundle_id + version + archive SHA + recipient ID`のconflict/supersession/
+  resumeをfail closedにする。named terminalが実在しauthorityがある場合だけ
+  independent delivery validationへ進む。
+- **future clocks**: named delivery後もhuman-open receipt、artifact-bound content
+  decision、creative、rights、production、publicationを独立に処理する。
+- **boundary**: named cross-terminal delivery、human open、creative acceptance、
+  rights、production、publication、upload、release、PR、merge、master、
+  deploymentは未実施。
+- **詳細**:
+  `docs/verification/PORTABLE_REVIEW_BUNDLE_VALIDATION_2026-07-27.md`と`.json`。
+  通常再開は`AGENTS.md` → `docs/REPO_LOCAL_RULES.md` →
+  `docs/runtime-state.md`。
+
+## 現在の監修AIハンドオフ（2026-07-26 JST・Factory Contract v2.1 lifecycle）
+
+この節だけが現在の再開地点である。Factory Contract v2 checkpoint
+`ab960978ab1c29fc8ea5d59d69dc185ddc0d257a`から
+`codex/nlmytgen-factory-contract-v2-lifecycle-v1`を作成し、pre-render packageを
+真のevidence状態で扱う後方互換v2.1を実装した。
+
+- **lifecycle**: `package_prepared`、`source_project_ready`、`rendered`、
+  `human_accepted`。generated project、render validation、human decisionは
+  conditional sectionであり、存在しない段階のdummy evidenceを拒否する。
+- **v2.0 preservation**: schema、50-row inventory、3 descriptorsはbyte exact。
+  read-only normalizerでnew-banknoteは`human_accepted`、REINS / AI-monitoringは
+  `rendered`へ写像し、3/3 tracked-only pass。
+- **fourth package**: fixed topic「賞味期限と消費期限の違い」。4 cues、1 scene、
+  霊夢4、official source 2、real raster 2、4/4 mappings、assetごとの異なるcrop、
+  planned 1440 frames / 24.0秒。
+- **source / claim**: 消費者庁と農林水産省九州農政局のofficial PDF 2 surface。
+  factual cues 4/4 supported、unsupported 0。PDF / extract / rasterはignored。
+- **lifecycle state**: `package_prepared`。source projectはplanned / absent。
+  generated project、render receipt、MP4、human decisionはabsent。
+- **identity**: descriptor `18e078...f329`、normalized `5bfebe...234`、
+  content `27165f...5c6`。2 repeatsで3/3 exact。
+- **profiles**: live raster 2/2 exact。tracked-onlyはGit metadata /
+  `node_modules`なしでv2.1 1/1、v2.0 3/3 passし、rasterはreceipt-only。
+- **stage plan**: existing CLI pathでsource-project generation前に正常停止。
+  completed video dry-run false、YMM4 / Electron / render / encode / playback /
+  volume / writeは0。
+- **tests**: v2.1 23/23、v2.0 24/24、episode込みfocused 66/66。
+- **authority**: human acceptance、rights、production、publication、upload、
+  releaseはfalse。技術lifecycleから継承しない。
+- **current state**:
+  `lifecycle-aware-factory-contract-with-real-prerender-out-of-sample-package`。
+  Product-Gateは`bounded-multi-episode-queue-and-render-on-change-policy`。
+- **next action**: v2.0 / v2.1を読むbounded queueを作り、normalized lifecycleと
+  content identityから次stageを決める。complete packageを再renderしない。
+- **residual blocker**: `FACTORY_CONTRACT_POST_RENDER_LIFECYCLE_OVERFIT`。
+  fourth packageの後続lifecycleはowner許可とexact evidenceを待つ。
+- **boundary**: source-project generation、render、fifth topic、universal claim、
+  PR、merge、master、deployment、public actionは未実施・未承認。
+- **詳細**:
+  `docs/verification/FACTORY_CONTRACT_V2_1_LIFECYCLE_VALIDATION_2026-07-26.md`
+  と`.json`。通常再開は`AGENTS.md` → `docs/REPO_LOCAL_RULES.md` →
+  `docs/runtime-state.md`。
+
+## 現在の監修AIハンドオフ（2026-07-26 JST・Factory Contract v2）
+
+この節だけが現在の再開地点である。第3実トピックcheckpoint
+`aad0043d1218cdfae8027160cd57651b04fec2ef`から
+`codex/nlmytgen-factory-contract-v2-v1`を作成し、観測済み3 packageの
+evidenceをversioned executable contractへ抽出した。
+
+- **contract**: `nlmytgen.factory_package.v2`、version 2.0。JSON Schema、
+  50-field inventory、descriptor-driven read-only validator、3 descriptor、
+  2 CLI entrypointsで構成する。
+- **sections / clocks**: source、claims、canonical、shape、media、episode、
+  source/generated project、render validation、content/resume identity、
+  human decision、rights / production / publication / upload、extensionsを分離した。
+- **inventory**: required 19、variable 10、optional 5、forbidden 7、
+  topic-extension 2、run-local 3、evidence-only 4。source、consumer、
+  migration / validation rule、absence可否、identity clock影響を各行に記録した。
+- **v1 compatibility**: 既存authorityをexact SHAで参照するgeneric read-only
+  adapter。shared validator内のknown topic IDは0。v1 schema / bytesは変更なし。
+- **three descriptors**: new-banknote、REINS、AI monitoringへ
+  `factory_package_v2.json`を追加。各2回のvalidationでdescriptor、
+  normalized、content identityが3/3 repeat exact。
+- **live profile**: source project、generated project、MP4の9 identityを
+  rehashし9/9 exact。before / after SHA / size / mtime mismatch 0。
+- **tracked-only profile**: proposed index 2948 filesをGit metadataなし、
+  `node_modules`なしで隔離し3/3 pass。非同梱の9 private identitiesはすべて
+  `receipt_only_no_live_file`であり、live availabilityは主張しない。
+- **pipeline bridge**: 3 descriptorを既存v1 `run_episode_video`へdry-runし、
+  3/3 content identity exact。render stage、YMM4 / Electron launch、playback、
+  network、v1 mutationは0。factory-packageからのrender semanticsは拒否する。
+- **negative / regression**: Factory Contract固有24 testsを含むfocused Python
+  51/51、Node standard-loop 7/7 pass。missing section、private path、
+  binding gap、hash drift、authority inheritance、unobserved overclaimを拒否する。
+- **authority boundary**: accepted exact artifactはnew-banknoteだけ。REINS /
+  AIは`internal_factory_canary_not_human_accepted`。rights、production、
+  publication、upload、releaseはfalseのまま。
+- **current state**:
+  `three-topic-evidence-extracted-into-versioned-executable-factory-contract`。
+  Product-Gateは`fourth-topic-out-of-sample-validation`。
+- **next action**: 既存3件に無い入力軸を持つ第4トピックをv2へ通す。
+  source / claim / media / rights境界、validator、tracked-only、live profile、
+  dry-runを先に通し、owner許可がある場合だけnormal production loopへ進む。
+- **boundary**: universal compatibility、fourth-topic success、REINS / AI human
+  acceptance、rights、production、publication、release、PR、merge、
+  master integration、deploymentは未承認・未実施。
+- **詳細**:
+  `docs/verification/FACTORY_CONTRACT_V2_VALIDATION_2026-07-26.md`と
+  `.json`。通常再開は`AGENTS.md` → `docs/REPO_LOCAL_RULES.md` →
+  `docs/runtime-state.md`。
+
+## 現在の監修AIハンドオフ（2026-07-26 JST・第3実トピックVariation Validation）
+
+この節だけが現在の再開地点である。REINSの3-run repeatability checkpoint
+`fe6672686625d401a7d2dd77fa9d9935e6036e0a`から
+`codex/nlmytgen-third-real-topic-factory-v1`を作成し、第3実トピック
+「AIによる職場モニタリングと働く人への影響」をnormal production loopへ通した。
+
+- **shape**: 5 cues、2 scenes、れいむ2 / まりさ3、1606 frames、
+  26.766667秒、real raster media 5/5。既存new-banknote / REINSと全shape distinct。
+- **sources / claims**: OECD、EU-OSHA、ILOのofficial primary 3 surface。
+  spoken factual units 4、unsupported 0、login / credentials / playback 0。
+- **source YMMP**: existing generic arbitrary-row `import-script`とactual YMM4
+  4.54.0.1 / Windows UIAで5 rowsを自動import。manual edit、Computer Use、
+  SendKeys、input injection 0。
+- **actual GUI**: Electron 43.2.0 main / renderer / preload、doctor 4/4、
+  protected 10/10、write-free dry-run、normal enabled primary action、
+  real YMM4 render、media validation、readback pass。bypass / test double false。
+- **output**: generated project Voice 5 / Image 5 / scenes 2 / speakers 2:3。
+  MP4 SHA `f39297...80e8d`、33,762,259 bytes、H.264/AAC、1920x1080、
+  60fps、26.766016秒、full decode pass、5 cue frames inspected。
+- **human boundary**: official pagesと字幕は識別可能。既存character settingsの
+  赤/黄keyword emphasisが一部subtitleへ重なるためaesthetic acceptanceはopen。
+- **resume / negative**: completed run CLI resumeは0.269496秒、
+  `verified_noop`、22 files SHA / size / mtime不変、YMM4 / driver launch 0。
+  isolated bitrate driftは`resume_artifact_drift`で拒否しcanonical runは不変。
+- **preservation**: accepted new-banknote、prior REINS、repeatability v3の
+  live identity 20/20 exact。dry-run only 5/5 pass、prior rerender 0。
+- **current state**:
+  `three-distinct-real-topics-through-one-clean-gui-and-video-pipeline`。
+  Product-Gateは`factory-contract-v2-extraction`。
+- **next action**: 3 observed packagesからrequired / variable / optional /
+  forbiddenを抽出し、Factory Contract v2をversion化する。3 fixturesを
+  rerenderせず再検証した後、第4topicをout-of-sample gateにする。
+- **boundary**: 結論は3 observed topicsに限定。universal compatibility、
+  production readiness、rights、AI-monitoring human acceptance、publication、
+  release、PR、merge、master integration、deploymentは未承認・未実施。
+- **詳細**:
+  `docs/verification/THIRD_REAL_TOPIC_FACTORY_VALIDATION_2026-07-26.md`、
+  `production_pilots/factory_canaries/ai_monitoring_labor_001/technical_validation_receipt.json`、
+  `three_topic_variation_receipt.json`。通常再開は`AGENTS.md` →
+  `docs/REPO_LOCAL_RULES.md` → `docs/runtime-state.md`。
+
+## 現在の監修AIハンドオフ（2026-07-26 JST・3回連続Operator Repeatability）
+
+この節だけが現在の再開地点である。accepted new-banknoteとprior REINS identityを
+維持し、REINSを同一clean checkpointから通常Electron 43 GUIで3回連続完走した。
+
+- **取得先 / exact base**:
+  `codex/nlmytgen-second-real-topic-factory-v1`の
+  `da88ad52d9157da9be3d40a56567d80a1b9f025b`から
+  `codex/nlmytgen-three-run-operator-repeatability-v1`を継続した。
+- **dirty reconciliation**: attempt 1の13 tracked implementation/test filesと
+  untracked smoke wrapperをownership分類し、ignored backupを作成した。unrelated /
+  unknown tracked overlapは0。attempt 1の全success/failure runを保持した。
+- **timeout ownership**: manifest 1200秒をauthorityに、cleanup 60秒、pipeline
+  1260秒、observer 1290秒を導出するcontractへ統合した。Windows Job Objectで
+  owned child/grandchildをcontainし、synthetic timeoutはresidue 0、unrelated
+  process不変。
+- **保存停止の因果**: ユーザー観測のfilename address入力後停止は、Save dialogの
+  `保存したゲーム`TreeItemをSave buttonとして誤認したことが原因。filename editと
+  Save buttonをAutomationId + ControlTypeで特定し、decisive checkpoint
+  `2d5c4f34c8b88070075a2678a08d9a72fafa9f31`へ固定した。
+- **final series**: `real_estate_reins_repeatability_v3_01` / `02` / `03`。
+  3回ともnormal GUI、doctor 4/4、protected 9/9、dry-run、real YMM4 render、
+  media validation、result readback pass。bypass / test double false、tracked clean。
+- **zero intervention**: manual / Computer Use / SendKeys / keyboard-mouse injection /
+  preview / volume operationは各run 0。Electron / Python / YMM4 / Win32Service /
+  render driver / ffmpeg residueも各run 0。
+- **determinism**: content `15375b...5c06`、normalized project
+  `6211ca...d3cf`、MP4 `4c99fe...5c75`、asset semantic
+  `c5165a...a8f9`、cue semantic `bb5fa4...a196`が3回一致。
+  raw project差は各run-idを持つrun-local path 8か所だけ。
+- **timing**: pipeline totalは137.568453 / 163.916620 / 226.260147秒、
+  median 163.916620秒。差はYMM4 render時間に集中し、artifact identityへ影響なし。
+- **live resume**: final run 03を実GUIとCLIでresume。GUI 1.4881秒、CLI
+  `verified_noop` 1.067912秒、validation-only、YMM4/driver launch 0。
+  26 canonical filesのSHA / size / mtime mismatch 0。
+- **negative**: isolated fixtureのrender setting driftを
+  `resume_artifact_drift`で拒否。real/private outputは未変更。
+- **identity protection**: accepted new-banknote 4 identityとprior REINS
+  source/project/MP4/GUI receiptをlive rehashし、authorityとexact。
+- **current state**:
+  `two-topic-factory-with-clean-gui-zero-intervention-repeatability`。
+  Product-Gateは`third-topic-variation-validation`。
+- **next action**: 7/9 cues、3/4 scenes、既存speaker分布、45/73秒と異なる
+  第3実トピックを選び、source registryからnormal GUI receiptまで通す。
+- **boundary**: REINSはtechnical internal canary。creative acceptance、rights、
+  production、publication、upload、release、PR、merge、master integrationは
+  各ownerの明示判断を待つ。
+- **詳細**:
+  `docs/verification/THREE_RUN_OPERATOR_REPEATABILITY_2026-07-26.md`、
+  aggregate
+  `production_pilots/factory_canaries/real_estate_reins_transparency_001/three_run_repeatability_receipt.json`。
+  通常再開は`AGENTS.md` → `docs/REPO_LOCAL_RULES.md` →
+  `docs/runtime-state.md`。
+
+## 直前の監修AIハンドオフ（2026-07-25 JST・標準自動制作ループGUI）
+
+この節は直前sliceの履歴である。accepted cut、creative locks、Electron 43、
+35.7.5 rollback、runtime doctorを維持し、CLI中心だったepisode operationを
+Electronの既定経路へ接続した。
+
+- **取得先 / exact base**: source
+  `codex/nlmytgen-runtime-doctor-private-ingest-v1`の
+  `55507cb6f8940152f6ffae132186bcbcc0a700b0`、upstream `0/0`、tracked cleanを
+  確認して`codex/nlmytgen-standard-production-loop-gui-v1`を作成した。
+- **before → after**: operatorはmanifest、doctor、dry-run、render command、output
+  receiptのCLIとpathを個別に知る必要があった。現在の既定`自動動画生成`surfaceは
+  episode → runtime → content → run → resultの順で実bridgeへ接続する。旧CSV /
+  production / review / scoring tabsは変更せず副次道具として残る。
+- **manifest / readiness**: accepted real manifestを直接読込でき、repo内JSONをsafe
+  dialogから選べる。11 content locksとsource projectの計12点をhash検証する。
+  actual deep doctorがcode/review/render/regenerateを独立分類し、private-absentや
+  mismatchをreceiptからreadyへ昇格しない。
+- **execution**: accepted manifestの実`build-episode-video --dry-run`はpass。
+  最終生成はactual `--render --resume` command構築とIPC dispatchをdeterministic
+  child-process test doubleで確認し、YMM4とrendererは起動していない。one-active-job、
+  240-line log、success/failure/cancel、exact child PID tree取消を実装した。
+- **result / identity**: missing、unverified、unaccepted、stale/mismatch、
+  accepted-exactを区別する。現accepted MP4 `423553...a476`とgenerated project
+  `244c05...2611`はhuman acceptanceへexact。autoplayもpreviewも無い。
+- **actual Electron inspection**: Electron 43.2.0のreal main/renderer/preloadを
+  hidden/offscreen、silentで1280x720と1920x1080に実行した。first viewportに
+  selected episode、readiness、primary actionがあり、横overflowなし。実dry-run、
+  render test double、active/cancelled、accepted output、console/preload/security/
+  uncaught errorなしを確認した。
+- **functional states**: manifest summary testsでexact/missing/mismatchとstale
+  acceptanceを区別した。runtime doctor testsはtracked-only/private-absentとhash
+  mismatchを維持する。long Windows pathと長い日本語errorはsanitize/boundし、
+  project-owned child以外はcancel APIへ渡さない。
+- **visual boundary**: Taste / `redesign-existing-projects` skillは不在で、取得せず、
+  auditにも使用していない。SVG、generated image、hero、three-card/card-grid、
+  pill collection、gradient、新font、marketing copy、別design directionは無い。
+- **verification before outcome commit**: JS contract 6 pass。GUI/IPC、Electron 43、
+  doctor/private ingest、dependency authorityのPython 37 pass。既存actual Electron
+  compatibility smoke pass。standard-loop smokeは実manifest/protected inputs
+  12/12 exact、実dry-run、2解像度、render test double、owned cancellationをpass。
+  outcome commit後にcanonical Regression Integrityを一度だけ実行する。
+- **next product proof**: 第2の実トピックにapproved inputsとmanifestを用意し、
+  同じGUIでdoctor → dry-run → internal review run → receiptまで通す。GUI polishや
+  accepted new-banknoteの再reviewは次gateではない。
+- **unperformed**: YMM4 launch、新render、playback、system volume変更、private
+  transfer、rights、production、publication、upload、release、PR、merge、master
+  integrationは未実施。
+- **preservation**: `.playwright-mcp/`、`artifacts/`、
+  `phase-e-01-contact-acquired*.png`、`.venv/`、`gui/node_modules/`、accepted
+  MP4、source/generated YMM4、private media、frames、run archivesをstage・変更・
+  削除していない。
+- **通常再開**: `AGENTS.md` → `docs/REPO_LOCAL_RULES.md` →
+  `docs/runtime-state.md`。GUI起動は`npm --prefix gui start`。
+
+## 直前の監修AIハンドオフ（2026-07-25 JST・portable dependency lock authority）
+
+local-onlyだったPython / npm lockをtracked cross-terminal authorityへ昇格し、
+Electron 35.7.5をrollback baselineとして固定した。詳細は
+`docs/verification/DEPENDENCY_LOCK_AUTHORITY_2026-07-25.md`。
+
+## 監修AIハンドオフ（2026-07-28 JST・A系統・portable dependency authority）
 
 この節だけが現在の再開地点である。直前checkpointのaccepted cutとRegression Integrityを
 変更せず、現行manifestに対応するPython / Electron lockをGit-portable authorityへ昇格した。
@@ -1359,6 +1716,35 @@ B03, B01, B04, then B06 and links B01–B05 to prior bounded repository evidence
 Its readback passes while correctly reporting 0/6 reproduction-ready targets;
 the remaining inputs are complete authorized scripts/timelines, rights-cleared
 assets, YMM4 carriers/readback, final comparison, and human acceptance.
+
+Benchmark-family visual/subtitle method rejection (2026-08-09 JST): generated
+SVG is prohibited for production visuals and for background/set-flat/static
+carrier use, including rasterized derivatives. The history YMM4 render is also
+rejected because line breaks do not follow meaning units, subtitle page changes
+interrupt the utterance, and the build did not inherit the completed subtitle
+settings. Preserve exact rejected artifacts as evidence; replace the method,
+not merely the SVG files or subtitle width. 根拠: current human rejection +
+`docs/INVARIANTS.md` UX / Algorithmic Invariants.
+
+Food Expiry full-episode background visual design quarantine (2026-07-28 JST):
+human full-episode review of exact bundle
+`food_expiry_full_episode_review_bundle_v1` (ZIP SHA-256
+`978cdb791a8c34900749bfcb8157547edc3eb070c8127d0fda11e601a9364140`,
+MP4 SHA-256
+`4eafcaa4c05e07e33d34ff0cbe79a1a141a82a59bf71bf1606fa4a5a4ebbb710`)
+activated
+`NLMYTGEN-FEL-FULL-DQ-ALL-TEXT-RAPID-SWITCH-20260728-01`.
+All four cue backgrounds are dominated by readable official-document text;
+short-interval document switching plus subtitles creates simultaneous
+independent reading tasks, so the sequence reads as successive text surfaces
+rather than an audiovisual explanation. This quarantines only
+`food_expiry_labels_001 / full_episode / background_visual_system`; it does not
+infer a decision for canonical text, claims, source identity, audio, the
+separate cue_002 portable bundle, rights, production, or publication. A
+cue-local machine non-match to an earlier quarantine does not release this
+episode-level human quarantine. Release / supersession evidence is absent.
+根拠:
+`production_pilots/factory_canaries/food_expiry_labels_001/design_direction_quarantines/NLMYTGEN-FEL-FULL-DQ-ALL-TEXT-RAPID-SWITCH-20260728-01.json`
 
 Latest Episode 002 Output / Video Layer handoff decision (2026-07-08 JST):
 `episode_002_output_video_layer_proof_v1` is the current cross-terminal
@@ -4357,3 +4743,155 @@ OPERATOR の workflow proof 節から移した観測メモ。現行条件は [OP
 - Next move: the human reviewer opens the ignored local MP4 and returns
   `accept`, `repair`, or `reject` with cue-specific notes. The assistant should
   verify any requested repair against the manifest and regenerate the same run.
+
+## 2026-08-04 Six-channel yukkuri benchmark loop start
+
+- Direct user direction opened a new artifact identity and parked, rather than
+  superseded, the named-terminal portable-review lane.
+- The first executed slice added a six-channel / six-format-family registry and
+  fail-closed validator at `production_pilots/yukkuri_benchmark_families_001/`.
+- The families are on-site property tour, civil-engineering case explainer,
+  chronological history reconstruction, science concept ladder, incident
+  reconstruction and lessons, and source-critical book/document analysis.
+- Observable mechanics may be measured; scripts, logos/branding, thumbnails,
+  creator audio/voice, creator video frames, and creator-owned illustrations
+  may not be copied. Every reproduction uses original content and an exact
+  local artifact receipt.
+- Focused validation: 4 tests passed, registry CLI passed, compileall passed,
+  and `git diff --check` passed. Fully viewable status remains honestly 0/6.
+- Next slice: measure one representative video, author an original episode,
+  render through the existing local video path, and close MP4 decode,
+  manifest/SHA, caption/readback, and review-entrypoint evidence before reusing
+  the contract for the other five. Production/publication remains unauthorized.
+- Continuation slice: the science family now has an explicitly limited public
+  surface measurement, original 32-turn script, NIST/NASA source ledger, and
+  92-row YMM4 CSV (54 Reimu / 38 Marisa, SHA-256 `67d533d9...98aa4`). Local
+  production is authorized by the current user direction; publication remains
+  false. YMM4 4.54.0.1 exposed an unrelated unsaved script, so the coordinator
+  preserved it without save/discard/overwrite, created an isolated empty
+  window, and parked before importing. The exact safe resume contract is in
+  `episodes/science_light_distance_001/execution_state.json`.
+- Resumed YMM4 execution preserved the unrelated script by backing up its
+  original bytes and saving its pre-existing pending speaker-name remap; that tracked sample
+  remains unrelated dirty state and is excluded from the slice commit. The
+  science CSV then produced a 5:30.116, 19,807-frame YMM4 project and H.264/AAC
+  MP4. Full video/audio decode passed and exact hashes are recorded in
+  `episodes/science_light_distance_001/local_render_receipt.json`.
+- Four sampled frames all had readable subtitles but no visual carrier beyond
+  a black background. This closes a mechanically playable baseline, not the
+  requested benchmark reproduction. The science family remains repair-required
+  until an original visual carrier is applied and the successor render passes
+  full-timeline and sampled-frame review.
+
+## 2026-08-05 Science visual-carrier successor
+
+- Added a deterministic, network-free six-scene carrier built from six original
+  tracked SVG schematics and applied it to a new successor YMMP without mutating
+  the baseline project or the unrelated dirty sample CSV.
+- Exact project readback: 92 VoiceItems remained byte-equivalent after canonical
+  JSON serialization (`fdfb0cc9...a437`), six ImageItems cover all 19,807 frames,
+  and the successor project SHA-256 is `0e19982f...a154`.
+- YMM4 4.54.0.1 rendered the separate successor MP4 as H.264/AAC,
+  1920x1080/60fps, 330.116016 seconds, 419,660,118 bytes, SHA-256
+  `472f54ab...93ef`. Full video/audio decode passed.
+- Samples at 2/90/210/320 seconds show the carrier and readable subtitles at all
+  four points; black-only samples are zero. The 90-second Earth label clearance
+  is recorded as a human-review watchpoint, not hidden as a machine failure.
+- Registry validation now hashes live local media when present and falls back to
+  the tracked exact receipt when ignored media is absent on another checkout.
+  Focused tests passed 8/8 and module CLI validation passed.
+- Implementation commit `b4f5ff9e4c36c6e8f1139be5418f92277215f7b0`
+  was pushed and read back at exact remote SHA with 0/0 parity before this docs
+  closeout. Human acceptance, rights, production, publication, upload, PR, and
+  merge remain separate and unperformed.
+- Next move: park this exact science artifact in the Storage FB review task and
+  advance the civil-engineering family on a separate original artifact identity
+  unless the reviewer requests an immediate bounded science repair.
+
+## 2026-08-05 Civil-engineering visual-carrier reproduction
+
+- Measured the public `ゆっくり土建図鑑` channel surface and representative
+  10:53 metadata/description, while recording full-timeline frame and audio as
+  unverified. The authoring contract is a bounded original backcast, not a copy target.
+- Authored an original 荒川放水路 episode with a 32-turn script, four-source
+  MLIT claim registry, 92-row YMM4 CSV, and six original route/timeline/number SVGs.
+- The verified baseline and successor contain 92 identical VoiceItems with
+  canonical SHA-256 `7ac8ebd4...2c1e`; six ImageItems continuously cover all
+  22,427 frames. The successor YMMP SHA-256 is `8522f192...b8dd`.
+- Shared YMM4 contained ownership-unknown unsaved state. Save, discard, and
+  overwrite were all avoided; the dialog was cancelled and shared windows/processes
+  remained untouched. Rendering used a task-owned copy made with `robocopy /E /XD user`,
+  YMM4 4.54.0.1, executable SHA-256 `53fd6189...2eb5`.
+- The exact successor MP4 is H.264 NVENC/AAC, 1920x1080/60fps, 373.783008 seconds,
+  2,995,960,624 bytes, SHA-256 `5bf11c0a...601b7`. ffprobe read 22,427 video
+  frames and full video/audio decode exited zero.
+- Six midpoint readbacks show carrier 6/6, readable subtitles 6/6, black-only 0,
+  and carrier-label/subtitle collision 0. This is a developer/mechanical result;
+  human acceptance remains unverified.
+- After exact-path, ignored-state, and zero-process checks, only the task-owned
+  1,043,143,082-byte isolated copy was deleted. `D:\YukkuriMovieMaker_v4` and
+  original process ids 32164/28260 remained present. Procedure, version, executable
+  hash, artifact identity, and readback remain in the tracked render receipt.
+- The six-family loop is now 2/6 local-viewable. Rights, production, publication,
+  upload, PR, and merge remain false/unperformed. Next product action is the
+  chronological-history family unless an exact science/civil review requests repair.
+
+## User-visible episode intake frontier
+
+- New proposal identity: `nlmytgen-user-visible-episode-intake-frontier-v1`.
+- Purpose: make the episode goal, format requirements, accepted NotebookLM-script
+  identity, material locators, and YMM4 template/subtitle invariants visible and
+  editable before any adapter or render runs.
+- Accepted boundary: YMM4 remains the production surface. Python is limited to
+  validating and connecting user-visible accepted inputs; a hidden Python-only
+  video, narration, material, or substitute YMM4 project is not a deliverable.
+- Historical-only inputs: `v004r2`, the six benchmark families, rejected SVG
+  carriers, and prior proofs provide provenance and negative examples only. None
+  supplies the topic, script, visual language, or default workflow for this identity.
+- Current stop: no content has been selected or generated. The only next judgment
+  is which viewer outcome the next episode should optimize for: initial
+  understanding of one theme, chronological understanding of events, or comparison
+  of sources/claims. After that answer, a successor intake may bind exact format,
+  script, material, and template identities on one user-visible surface.
+- Excluded: YMM4 output, content generation, source acquisition, invisible
+  renderer work, rights, production, publication, upload, and any reopening of
+  the old review queue.
+- 根拠: `docs/INVARIANTS.md` Production Value North Star / UX / Responsibility
+  Boundaries + `docs/runtime-state.md` closed-v004r2 successor boundary.
+
+## Current-basis review-burden repair
+
+- `docs/episode-intake-current-basis.json` is a machine projection of the current
+  runtime authority, not a second product-state owner. It separates rule/evidence
+  closure, the one current viewer-outcome judgment, later creative judgments,
+  and retired legacy contracts.
+- The Electron production entrance now renders that classification before the
+  old episode controls. Main-process guards re-read the projection and return
+  `CURRENT_BASIS_BLOCKED` for manifest load, production preflight, legacy CSV /
+  IR / episode-pack / packet writes, batch queue restore / plan / resume /
+  execute, dry-run, and render while downstream execution is not authorized;
+  disabled renderer buttons are not the security boundary.
+- Retired means non-authoritative, not deleted. The prior accepted manifest,
+  v004r2 queue identity, benchmark proofs, dirty CSV, ignored artifacts, and
+  screenshots remain preserved.
+- This slice creates no topic, script, material, candidate, YMMP, render, review
+  decision, rights claim, production state, publication state, or Board mutation.
+
+## Current-outcome Cockpit route
+
+- The standard entrance is now the NLMYTGen Cockpit. It shows the current
+  artifact, computed SHA-256, completion point, `viewer_outcome` blocker, and
+  next project-owned transition before any historical production controls.
+- `docs/episode-intake-current-basis.json` was opened in the real Electron UI as
+  a read-only projection at SHA-256
+  `a249d2248738a53bf26bf51385a475745e166bf472697e745de122b5484a68e3`;
+  the visible content confirmed the v1 schema, waiting state, and
+  `downstream_execution_allowed: false`.
+- The same screen then reached `CURRENT_INTAKE_ROUTE_REACHED: viewer_outcome /
+  unanswered / preflight blocked` with all three A/B/C outcomes visible. No
+  outcome was selected and production remained disabled.
+- Startup no longer invokes the retired accepted-manifest route or environment
+  doctor. The Cockpit therefore reaches the current gate without legacy error
+  noise or a default production read.
+- No content, candidate, Board state, rights, production, or publication state
+  was created. Remote seal and push remain unperformed.

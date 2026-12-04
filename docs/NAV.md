@@ -31,11 +31,13 @@ GitHub 上で現在地だけを読む場合は [PROJECT_COCKPIT.md](PROJECT_COCK
 ## 2. 正本マップ（仕様・台帳・検証索引）
 
 - [PROJECT_LANES.md](PROJECT_LANES.md) — **project lane navigation / `content-production-lanes/v1` 対応表**: 既存の operational lane map を保ったまま、A〜E を NLMYTGen の実データ・独立要件 vector・順序付き first-failed requirement・再入条件へ写像する。`CONTROL_ONLY` であり、production gate、進捗率、roadmap、`CONTINUATION.md` の current authority を置き換えない
+- [CATALOG_CONTRACT.md](CATALOG_CONTRACT.md) — Catalog 設計提案（人間未採用）と P0 の読み取り専用検証契約。P1〜P5・production 接続は未着手。
 - [GUI_MINIMUM_PATH.md](GUI_MINIMUM_PATH.md) — **Electron GUI**: 最小ファイル集合・必須/任意・ウィザード範囲（S-3 / S-6b）・L2/L3/creative 検証ラダー
 - [TASK_DEVELOPMENT_CYCLE_SPEC.md](TASK_DEVELOPMENT_CYCLE_SPEC.md) — **改善レビューサイクル正本**: タスクごとの review surface / machine proof / human signal / close gate / next artifact。G-27 Real Estate DX、本流/sidequest 境界、Baseball screen plan、GUI/YMM4 の見る場所を統一する
 - [INTERACTION_NOTES.md](INTERACTION_NOTES.md) — **対話 failure class**: broad question、manual proof 転送、status drift、形式先行を防ぐ
 - [DEVELOPMENT_AUDIO_SAFETY.md](DEVELOPMENT_AUDIO_SAFETY.md) — **開発時の静音契約**: guarded browser、DOM mute、project-owned Core Audio session、再生deny、fail-safeの正本
 - [PRODUCTION_PIPELINE_CONTRACT.md](PRODUCTION_PIPELINE_CONTRACT.md) — **量産pipeline契約**: NotebookLM script → Script Beat IR → Visual Direction → Shot Layout → Motion Beat → GUI Review → downstream artifacts の artifact authority / Definition of Done / multi-topic smoke 計画。GUI timeline を primary review surface とし、HTML/PNG/JSON を evidence に限定する
+- [CURRENT_BASIS_REVIEW_CONTRACT.md](CURRENT_BASIS_REVIEW_CONTRACT.md) — **現行production入口gate**: runtime-stateのmachine projection、Evidence/Ruleで閉じる判断、人に残す一件、退役した旧契約をGUI先頭で分類し、未束縛のsuccessor episodeからmanifest/dry-run/renderへ進む経路をfail-closedにする
 - [CONTENT_TRANSFORMATION_PROVENANCE.md](CONTENT_TRANSFORMATION_PROVENANCE.md) — **content lineage受入契約**: raw/input → claim/evidence → editorial → approval → serialization のstage identity、M/E/S/U change class、cue-level meaning-unit lineage、no-silent-change lock、successor approval receiptを定義する
 - [G27_ADAPTER_ROUTE_CONTRACT.md](G27_ADAPTER_ROUTE_CONTRACT.md) — **G-27 YMM4 adapter route 契約 (planning zone)**: Real Estate DX の 7 adapter-planning-ready candidates、`RE-02-turn` excluded_until_adjusted、`RE-07D-turn` deferred_blocks_planning、route 分類 (abstract UI / document proxy / property card / risk marker / AI panel)、forbidden representation、preflight report、`output_generation_allowed=false`。adapter output / patch / render / production timing / creative acceptance は範囲外
 - [REFERENCE_DRIVEN_SCREEN_CARRIER_SPEC.md](REFERENCE_DRIVEN_SCREEN_CARRIER_SPEC.md) — **G-28 参照画像ベース汎用画面 carrier 設計**: G-27 の case-specific lessons を引き継ぎ、参照画像 3-7 枚から構図・密度・余白・色階層・視線誘導・UI感を抽出して SCS mapping / generic carrier archetype / YMM4 item group 案へ落とす。画像丸コピー、raw image/URL/private data commit、`.ymmp` ゼロ生成、render、creative final acceptance は含めない
@@ -60,6 +62,7 @@ GitHub 上で現在地だけを読む場合は [PROJECT_COCKPIT.md](PROJECT_COCK
 `docs/verification` 直下の個別ファイルが多いときは、先に次の **索引表**だけ読む。
 
 - [verification/README.md](verification/README.md) — 証跡ディレクトリの読み方（現行判断の索引ではない）
+- [verification/PORTABLE_REVIEW_BUNDLE_VALIDATION_2026-07-27.md](verification/PORTABLE_REVIEW_BUNDLE_VALIDATION_2026-07-27.md) — **現行delivery frontier**: exact `cue_002` packetからself-contained directory/ZIP、recipient-open contract、isolated machine-open、tracked-only fail-closedまでのtechnical proof。human/named delivery/rights gateは含めない
 
 ---
 

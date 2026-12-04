@@ -10,6 +10,15 @@ Usage:
     python -m src.cli.main validate <input>
     python -m src.cli.main inspect <input> [--speaker-map K1=V1,K2=V2]
     python -m src.cli.main diagnose-script <input> [--speaker-map ...] [--format text|json] [--strict]
+    python -m src.cli.main doctor-runtime [--profile code|review|render|regenerate|all] [--require-profile PROFILE] [--artifact-root PATH] [--deep] [--format text|json]
+    python -m src.cli.main validate-factory-package --package factory_package.json [--require-lifecycle STATE] [--check-live] [--format text|json]
+    python -m src.cli.main evaluate-factory-queue --queue factory_queue.json [--check-live] [--execute-safe-stages] --format json
+    python -m src.cli.main execute-factory-queue --queue factory_queue.json --change-set change_set.json [--authority-file authorities.json] [--execute] [--resume-journal journal.json] --format json
+    python -m src.cli.main build-portable-review-bundle --packet packet-dir --output bundle-dir --archive bundle.zip [--descriptor descriptor.json] --format json
+    python -m src.cli.main validate-portable-review-bundle --bundle bundle-dir-or.zip [--check-machine-open] --format json
+    python -m src.cli.main ingest-portable-review-bundle --archive bundle.zip --registry registry.json --destination recipient-dir --authority authority.json --recipient-id ID [--available-named-terminal-id ID] [--resume-existing-transport] --format json
+    python -m src.cli.main advance-factory-package --queue factory_queue.json --package-id ID --to-lifecycle source_project_ready|rendered --authority-id ID [--execute] --format json
+    python -m src.cli.main build-episode-video --factory-package factory_package_v2.json --dry-run
     python -m src.cli.main generate-map <input> [--unlabeled] [--format text|json]
     python -m src.cli.main fetch-topics [URL...] [--opml feeds.opml] [--reader opml|inoreader] [-n 20] [--after YYYY-MM-DD] [--format text|json|markdown] [--with-fetch-report]
     python -m src.cli.main list-feed-sources [--opml feeds.opml] [--reader opml|inoreader] [--format markdown|json]
@@ -1703,7 +1712,12 @@ def main(argv: list[str] | None = None) -> int:
         "build-episode-video",
         help="Build one manifest-locked episode through validated internal-review MP4",
     )
-    p_episode_video.add_argument("--episode", required=True, help="Episode manifest path")
+    p_episode_source = p_episode_video.add_mutually_exclusive_group(required=True)
+    p_episode_source.add_argument("--episode", help="Episode manifest path")
+    p_episode_source.add_argument(
+        "--factory-package",
+        help="Factory Package v2 descriptor; currently accepted for write-free dry-run only",
+    )
     p_episode_video.add_argument(
         "--render", action="store_true", help="Run YMM4 output and validate the review MP4"
     )
@@ -1714,9 +1728,270 @@ def main(argv: list[str] | None = None) -> int:
         "--resume", action="store_true", help="Verify and continue an existing run without overwriting media"
     )
     p_episode_video.add_argument(
+        "--run-id",
+        help="Optional safe run destination override; episode content remains unchanged",
+    )
+    p_episode_video.add_argument(
         "--force",
         action="store_true",
         help="Archive the existing local run and rebuild it from protected inputs",
+    )
+
+    p_factory_validate = subparsers.add_parser(
+        "validate-factory-package",
+        help="Validate and normalize one tracked Factory Package v2 descriptor",
+    )
+    p_factory_validate.add_argument(
+        "--package",
+        required=True,
+        type=Path,
+        help="Repository-relative Factory Package v2 descriptor",
+    )
+    p_factory_validate.add_argument(
+        "--check-live",
+        action="store_true",
+        help="Read-only hash check for declared live/private artifacts when present",
+    )
+    p_factory_validate.add_argument(
+        "--require-lifecycle",
+        choices=[
+            "package_prepared",
+            "source_project_ready",
+            "rendered",
+            "human_accepted",
+        ],
+        help="Require the normalized package lifecycle to have reached this state",
+    )
+    p_factory_validate.add_argument(
+        "--format",
+        choices=["text", "json"],
+        default="json",
+        dest="factory_format",
+        help="Output format (default: json)",
+    )
+
+    p_factory_queue = subparsers.add_parser(
+        "evaluate-factory-queue",
+        help="Evaluate a bounded mixed-version Factory Package queue",
+    )
+    p_factory_queue.add_argument(
+        "--queue",
+        required=True,
+        type=Path,
+        help="Repository-relative Factory Queue v1 descriptor",
+    )
+    p_factory_queue.add_argument(
+        "--check-live",
+        action="store_true",
+        help="Read-only hash check for declared live/private artifacts when present",
+    )
+    p_factory_queue.add_argument(
+        "--execute-safe-stages",
+        action="store_true",
+        help="Run validation-only package dry-runs without product writes",
+    )
+    p_factory_queue.add_argument(
+        "--format",
+        choices=["json"],
+        default="json",
+        dest="factory_queue_format",
+        help="Output format (json only)",
+    )
+
+    p_factory_execute = subparsers.add_parser(
+        "execute-factory-queue",
+        help="Plan or execute one exact bounded Factory Queue change set",
+    )
+    p_factory_execute.add_argument(
+        "--queue",
+        required=True,
+        type=Path,
+        help="Exact Factory Queue v1 descriptor",
+    )
+    p_factory_execute.add_argument(
+        "--change-set",
+        required=True,
+        type=Path,
+        help="Versioned bounded change-set descriptor",
+    )
+    p_factory_execute.add_argument(
+        "--authority-file",
+        type=Path,
+        default=None,
+        help="One-shot authority set required only for mutating execute mode",
+    )
+    p_factory_execute.add_argument(
+        "--execute",
+        action="store_true",
+        help="Execute exact selected entries serially; default is plan-only",
+    )
+    p_factory_execute.add_argument(
+        "--resume-journal",
+        type=Path,
+        default=None,
+        help="Exact prior execution journal for append-only resume",
+    )
+    p_factory_execute.add_argument(
+        "--format",
+        choices=["json"],
+        default="json",
+        dest="factory_execute_format",
+        help="Output format (json only)",
+    )
+
+    p_portable_build = subparsers.add_parser(
+        "build-portable-review-bundle",
+        help="Build one immutable offline review bundle and deterministic ZIP",
+    )
+    p_portable_build.add_argument(
+        "--packet",
+        required=True,
+        type=Path,
+        help="Exact repository-relative queue-derived review packet directory",
+    )
+    p_portable_build.add_argument(
+        "--output",
+        required=True,
+        type=Path,
+        help="New versioned repository-relative bundle directory",
+    )
+    p_portable_build.add_argument(
+        "--archive",
+        required=True,
+        type=Path,
+        help="New versioned repository-relative ZIP archive",
+    )
+    p_portable_build.add_argument(
+        "--descriptor",
+        type=Path,
+        default=None,
+        help="Exact tracked bundle descriptor; auto-resolved when omitted",
+    )
+    p_portable_build.add_argument(
+        "--format",
+        choices=["json"],
+        default="json",
+        dest="portable_build_format",
+        help="Output format (json only)",
+    )
+
+    p_portable_validate = subparsers.add_parser(
+        "validate-portable-review-bundle",
+        help="Validate a portable review bundle directory or ZIP without playback",
+    )
+    p_portable_validate.add_argument(
+        "--bundle",
+        required=True,
+        type=Path,
+        help="Portable review bundle directory or ZIP",
+    )
+    p_portable_validate.add_argument(
+        "--check-machine-open",
+        action="store_true",
+        help="Decode bundled media and check offline-open prerequisites silently",
+    )
+    p_portable_validate.add_argument(
+        "--format",
+        choices=["json"],
+        default="json",
+        dest="portable_validate_format",
+        help="Output format (json only)",
+    )
+
+    p_portable_ingest = subparsers.add_parser(
+        "ingest-portable-review-bundle",
+        help="Ingest one authorized local review bundle into a recipient registry",
+    )
+    p_portable_ingest.add_argument(
+        "--archive",
+        required=True,
+        type=Path,
+        help="Exact local portable review bundle ZIP",
+    )
+    p_portable_ingest.add_argument(
+        "--registry",
+        required=True,
+        type=Path,
+        help="Recipient-side append-only registry JSON",
+    )
+    p_portable_ingest.add_argument(
+        "--destination",
+        required=True,
+        type=Path,
+        help="New recipient transport destination",
+    )
+    p_portable_ingest.add_argument(
+        "--authority",
+        required=True,
+        type=Path,
+        help="Exact recipient and transport authority JSON",
+    )
+    p_portable_ingest.add_argument(
+        "--recipient-id",
+        required=True,
+        help="Expected recipient identity",
+    )
+    p_portable_ingest.add_argument(
+        "--available-named-terminal-id",
+        help="Exact currently available named-terminal identity",
+    )
+    p_portable_ingest.add_argument(
+        "--resume-existing-transport",
+        action="store_true",
+        help=(
+            "Revalidate and register a complete existing transport after an "
+            "interrupted registry update"
+        ),
+    )
+    p_portable_ingest.add_argument(
+        "--format",
+        choices=["json"],
+        default="json",
+        dest="portable_ingest_format",
+        help="Output format (json only)",
+    )
+
+    p_factory_advance = subparsers.add_parser(
+        "advance-factory-package",
+        help="Plan or execute one bounded queue-selected lifecycle promotion",
+    )
+    p_factory_advance.add_argument(
+        "--queue",
+        required=True,
+        type=Path,
+        help="Exact predecessor Factory Queue descriptor",
+    )
+    p_factory_advance.add_argument(
+        "--package-id",
+        required=True,
+        help="Package ID selected by the bounded queue",
+    )
+    p_factory_advance.add_argument(
+        "--to-lifecycle",
+        required=True,
+        help="Requested lifecycle: source_project_ready or rendered",
+    )
+    p_factory_advance.add_argument(
+        "--authority-id",
+        required=True,
+        help="Exact supervisor authority ID for the requested lifecycle edge",
+    )
+    p_factory_advance.add_argument(
+        "--render-authority-id",
+        default=None,
+        help="Deprecated duplicate authority field; rejected by bounded operations",
+    )
+    p_factory_advance.add_argument(
+        "--execute",
+        action="store_true",
+        help="Execute the exact bounded lifecycle edge; default is plan-only",
+    )
+    p_factory_advance.add_argument(
+        "--format",
+        choices=["json"],
+        default="json",
+        dest="factory_advance_format",
+        help="Output format (json only)",
     )
 
     # build-csv
@@ -3310,11 +3585,60 @@ def main(argv: list[str] | None = None) -> int:
         help="Exit 1 if any ERROR diagnostic (e.g. unmapped speaker with incomplete map)",
     )
 
+    p_doctor_runtime = subparsers.add_parser(
+        "doctor-runtime",
+        help="Read-only runtime and private-artifact consumer readiness doctor",
+    )
+    p_doctor_runtime.add_argument(
+        "--profile",
+        choices=["code", "review", "render", "regenerate", "all"],
+        default="all",
+        help="Readiness profile to report (default: all)",
+    )
+    p_doctor_runtime.add_argument(
+        "--require-profile",
+        choices=["code", "review", "render", "regenerate"],
+        default=None,
+        help="Return nonzero when this profile is unavailable",
+    )
+    p_doctor_runtime.add_argument(
+        "--artifact-root",
+        type=Path,
+        default=None,
+        help="Validate a staged private-artifact root without copying it",
+    )
+    p_doctor_runtime.add_argument(
+        "--deep",
+        action="store_true",
+        help="Run the existing hidden/silent Electron compatibility smoke",
+    )
+    p_doctor_runtime.add_argument(
+        "--format",
+        choices=["text", "json"],
+        default="text",
+        dest="doctor_format",
+        help="Output format (default: text)",
+    )
+
     args = parser.parse_args(argv)
 
     try:
         if args.command == "build-episode-video":
             return _cmd_build_episode_video(args)
+        elif args.command == "validate-factory-package":
+            return _cmd_validate_factory_package(args)
+        elif args.command == "evaluate-factory-queue":
+            return _cmd_evaluate_factory_queue(args)
+        elif args.command == "execute-factory-queue":
+            return _cmd_execute_factory_queue(args)
+        elif args.command == "build-portable-review-bundle":
+            return _cmd_build_portable_review_bundle(args)
+        elif args.command == "validate-portable-review-bundle":
+            return _cmd_validate_portable_review_bundle(args)
+        elif args.command == "ingest-portable-review-bundle":
+            return _cmd_ingest_portable_review_bundle(args)
+        elif args.command == "advance-factory-package":
+            return _cmd_advance_factory_package(args)
         elif args.command == "build-csv":
             return _cmd_build_csv(args)
         elif args.command == "validate":
@@ -3441,6 +3765,8 @@ def main(argv: list[str] | None = None) -> int:
             return _cmd_analyze_notebooklm_audio_transcript(args)
         elif args.command == "diagnose-script":
             return _cmd_diagnose_script(args)
+        elif args.command == "doctor-runtime":
+            return _cmd_doctor_runtime(args)
         else:
             parser.print_help()
             return 1
@@ -6499,14 +6825,91 @@ def _cmd_score_thumbnail_s8(args: argparse.Namespace) -> int:
 def _cmd_build_episode_video(args: argparse.Namespace) -> int:
     from src.pipeline.episode_video import EpisodeVideoError, run_episode_video
 
+    factory_validation: dict[str, Any] | None = None
+    manifest_path: Path
+    if args.factory_package:
+        from src.pipeline.factory_contract_v2_1 import (
+            FactoryContractError,
+            build_pre_render_stage_plan,
+            validate_factory_package_lifecycle,
+        )
+
+        if (
+            not args.dry_run
+            or args.render
+            or args.resume
+            or args.force
+            or args.run_id is not None
+        ):
+            print(
+                json.dumps(
+                    {
+                        "status": "failed",
+                        "error_code": "factory_package_dry_run_only",
+                        "message": (
+                            "--factory-package currently permits only --dry-run "
+                            "without render, resume, force, or run-id override"
+                        ),
+                    },
+                    ensure_ascii=False,
+                    indent=2,
+                ),
+                file=sys.stderr,
+            )
+            return 1
+        try:
+            factory_validation = validate_factory_package_lifecycle(
+                repo_root=Path.cwd(),
+                descriptor_path=Path(args.factory_package),
+                check_live=True,
+            )
+        except FactoryContractError as exc:
+            print(
+                json.dumps(
+                    exc.as_payload(),
+                    ensure_ascii=False,
+                    indent=2,
+                    sort_keys=True,
+                ),
+                file=sys.stderr,
+            )
+            return 1
+        lifecycle_state = factory_validation["normalized_lifecycle"]["state"]
+        if lifecycle_state in {"package_prepared", "source_project_ready"}:
+            try:
+                plan = build_pre_render_stage_plan(
+                    repo_root=Path.cwd(),
+                    descriptor_path=Path(args.factory_package),
+                    validation_result=factory_validation,
+                )
+            except FactoryContractError as exc:
+                print(
+                    json.dumps(
+                        exc.as_payload(),
+                        ensure_ascii=False,
+                        indent=2,
+                        sort_keys=True,
+                    ),
+                    file=sys.stderr,
+                )
+                return 1
+            print(json.dumps(plan, ensure_ascii=False, indent=2))
+            return 0
+        manifest_path = Path(
+            factory_validation["normalized"]["episode_manifest_path"]
+        )
+    else:
+        manifest_path = Path(args.episode)
+
     try:
         result = run_episode_video(
             repo_root=Path.cwd(),
-            manifest_path=Path(args.episode),
+            manifest_path=manifest_path,
             render=bool(args.render),
             dry_run=bool(args.dry_run),
             resume=bool(args.resume),
             force=bool(args.force),
+            run_id_override=args.run_id,
         )
     except EpisodeVideoError as exc:
         print(
@@ -6518,8 +6921,332 @@ def _cmd_build_episode_video(args: argparse.Namespace) -> int:
             file=sys.stderr,
         )
         return 1
+    if factory_validation is not None:
+        expected_identity = factory_validation["normalized"][
+            "content_identity_sha256"
+        ]
+        if result.get("content_identity_sha256") != expected_identity:
+            print(
+                json.dumps(
+                    {
+                        "status": "failed",
+                        "error_code": "factory_content_identity_mismatch",
+                        "message": (
+                            "Factory Package v2 content identity differs from "
+                            "the existing episode pipeline dry-run"
+                        ),
+                    },
+                    ensure_ascii=False,
+                    indent=2,
+                ),
+                file=sys.stderr,
+            )
+            return 1
+        result["factory_package_validation"] = {
+            "schema": factory_validation["schema"],
+            "status": factory_validation["status"],
+            "package_id": factory_validation["package_id"],
+            "descriptor": factory_validation["descriptor"],
+            "availability": factory_validation["availability"],
+            "source_artifacts_mutated": False,
+        }
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0
+
+
+def _cmd_validate_factory_package(args: argparse.Namespace) -> int:
+    from src.pipeline.factory_contract_v2_1 import (
+        FactoryContractError,
+        validate_factory_package_lifecycle,
+    )
+
+    try:
+        result = validate_factory_package_lifecycle(
+            repo_root=Path.cwd(),
+            descriptor_path=args.package,
+            check_live=bool(args.check_live),
+            require_lifecycle=args.require_lifecycle,
+        )
+    except FactoryContractError as exc:
+        payload = exc.as_payload()
+        if args.factory_format == "json":
+            print(
+                json.dumps(
+                    payload,
+                    ensure_ascii=False,
+                    indent=2,
+                    sort_keys=True,
+                ),
+                file=sys.stderr,
+            )
+        else:
+            print(
+                f"{payload['status']}: {payload['error_code']} "
+                f"[{payload['section']} {payload['field_path']}] "
+                f"{payload['message']} "
+                f"(effect: {payload['consumer_effect']})",
+                file=sys.stderr,
+            )
+        return (
+            2
+            if exc.code in {"authority_unreadable", "descriptor_path_escape"}
+            else 1
+        )
+    if args.factory_format == "json":
+        print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
+    else:
+        availability = ", ".join(
+            f"{row['artifact_class']}={row['status']}"
+            for row in result["availability"]
+        )
+        print(
+            f"{result['status']}: {result['package_id']} "
+            f"lifecycle={result['normalized_lifecycle']['state']} "
+            f"cues={result['normalized']['cue_count']} "
+            f"scenes={result['normalized']['scene_count']} "
+            f"availability[{availability}]"
+        )
+    return 0
+
+
+def _cmd_evaluate_factory_queue(args: argparse.Namespace) -> int:
+    from src.pipeline.factory_queue import (
+        FactoryQueueError,
+        evaluate_factory_queue,
+        execute_safe_queue_stages,
+    )
+
+    try:
+        result = evaluate_factory_queue(
+            repo_root=Path.cwd(),
+            queue_path=args.queue,
+            check_live=bool(args.check_live),
+        )
+        if args.execute_safe_stages:
+            result["safe_stage_execution"] = execute_safe_queue_stages(
+                repo_root=Path.cwd(),
+                evaluation=result,
+            )
+    except FactoryQueueError as exc:
+        print(
+            json.dumps(
+                exc.as_payload(),
+                ensure_ascii=False,
+                indent=2,
+                sort_keys=True,
+            ),
+            file=sys.stderr,
+        )
+        return 1
+    print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
+    return 0 if result["status"] == "passed" else 1
+
+
+def _cmd_execute_factory_queue(args: argparse.Namespace) -> int:
+    from src.pipeline.factory_queue_executor import (
+        FactoryQueueExecutorError,
+        execute_factory_queue,
+    )
+
+    try:
+        result = execute_factory_queue(
+            repo_root=Path.cwd(),
+            queue_path=args.queue,
+            change_set_path=args.change_set,
+            authority_path=args.authority_file,
+            execute=bool(args.execute),
+            resume_journal_path=args.resume_journal,
+        )
+    except FactoryQueueExecutorError as exc:
+        print(
+            json.dumps(
+                exc.as_payload(),
+                ensure_ascii=False,
+                indent=2,
+                sort_keys=True,
+            ),
+            file=sys.stderr,
+        )
+        return 1
+    print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
+    return 0 if result["status"] in {"planned", "succeeded"} else 1
+
+
+def _cmd_build_portable_review_bundle(args: argparse.Namespace) -> int:
+    from src.pipeline.portable_review_bundle import (
+        PortableReviewBundleError,
+        build_portable_review_bundle,
+    )
+
+    try:
+        result = build_portable_review_bundle(
+            repo_root=Path.cwd(),
+            packet_path=args.packet,
+            output_path=args.output,
+            archive_path=args.archive,
+            descriptor_path=args.descriptor,
+        )
+    except PortableReviewBundleError as exc:
+        print(
+            json.dumps(
+                exc.as_payload(),
+                ensure_ascii=False,
+                indent=2,
+                sort_keys=True,
+            ),
+            file=sys.stderr,
+        )
+        return 1
+    print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
+    return 0
+
+
+def _cmd_validate_portable_review_bundle(args: argparse.Namespace) -> int:
+    from src.pipeline.portable_review_bundle import (
+        PortableReviewBundleError,
+        validate_portable_review_bundle,
+    )
+
+    try:
+        result = validate_portable_review_bundle(
+            bundle_path=args.bundle,
+            check_machine_open=bool(args.check_machine_open),
+        )
+    except PortableReviewBundleError as exc:
+        print(
+            json.dumps(
+                exc.as_payload(),
+                ensure_ascii=False,
+                indent=2,
+                sort_keys=True,
+            ),
+            file=sys.stderr,
+        )
+        return 1
+    print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
+    return 0
+
+
+def _cmd_ingest_portable_review_bundle(args: argparse.Namespace) -> int:
+    from src.pipeline.portable_review_bundle import (
+        PortableReviewBundleError,
+        ingest_portable_review_bundle,
+    )
+
+    try:
+        authority = json.loads(args.authority.read_text(encoding="utf-8"))
+        result = ingest_portable_review_bundle(
+            archive_path=args.archive,
+            registry_path=args.registry,
+            destination_root=args.destination,
+            authority=authority,
+            expected_recipient_id=args.recipient_id,
+            available_named_terminal_id=args.available_named_terminal_id,
+            resume_existing_transport=bool(args.resume_existing_transport),
+        )
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        print(
+            json.dumps(
+                {
+                    "schema": "nlmytgen.review_bundle_ingest_result.v1",
+                    "schema_version": "1.0",
+                    "status": "failed",
+                    "error_code": "review_bundle_ingest_authority_invalid",
+                    "field_path": "$.authority",
+                    "message": "review bundle ingest authority cannot be read",
+                    "consumer_effect": "unknown transport authority is rejected",
+                },
+                ensure_ascii=False,
+                indent=2,
+                sort_keys=True,
+            ),
+            file=sys.stderr,
+        )
+        return 1
+    except PortableReviewBundleError as exc:
+        print(
+            json.dumps(
+                exc.as_payload(),
+                ensure_ascii=False,
+                indent=2,
+                sort_keys=True,
+            ),
+            file=sys.stderr,
+        )
+        return 1
+    print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
+    return 0
+
+
+def _cmd_advance_factory_package(args: argparse.Namespace) -> int:
+    from src.pipeline.factory_source_project_promotion import (
+        FactorySourceProjectPromotionError,
+        advance_factory_package,
+    )
+
+    try:
+        result = advance_factory_package(
+            repo_root=Path.cwd(),
+            queue_path=args.queue,
+            package_id=args.package_id,
+            to_lifecycle=args.to_lifecycle,
+            authority_id=args.authority_id,
+            execute=bool(args.execute),
+            render_authority_id=args.render_authority_id,
+        )
+    except FactorySourceProjectPromotionError as exc:
+        print(
+            json.dumps(
+                exc.as_payload(),
+                ensure_ascii=False,
+                indent=2,
+                sort_keys=True,
+            ),
+            file=sys.stderr,
+        )
+        return 1
+    print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
+    return 0
+
+
+def _cmd_doctor_runtime(args: argparse.Namespace) -> int:
+    from src.pipeline.runtime_doctor import RuntimeDoctorError, render_text, run_doctor
+
+    try:
+        result, exit_code = run_doctor(
+            repo_root=Path.cwd(),
+            profile=args.profile,
+            require_profile=args.require_profile,
+            artifact_root=args.artifact_root,
+            deep=bool(args.deep),
+        )
+    except (RuntimeDoctorError, OSError) as exc:
+        error = {
+            "schema": "nlmytgen.runtime_doctor_result.v1",
+            "schema_version": "1.0",
+            "command": "doctor-runtime",
+            "status": "capability_fail",
+            "error_class": type(exc).__name__,
+            "message": str(exc),
+            "boundaries": {
+                "private_bytes_copied": False,
+                "private_artifacts_mutated": False,
+                "yymm4_launched": False,
+                "render_performed": False,
+                "media_playback": False,
+            },
+            "exit_code": 2,
+        }
+        if args.doctor_format == "json":
+            print(json.dumps(error, ensure_ascii=False, indent=2, sort_keys=True))
+        else:
+            print(f"Runtime doctor failed: {exc}", file=sys.stderr)
+        return 2
+    if args.doctor_format == "json":
+        print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
+    else:
+        print(render_text(result))
+    return exit_code
 
 
 def cli_entry() -> None:
