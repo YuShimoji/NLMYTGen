@@ -58,4 +58,5 @@ NotebookLM 由来の台本から、YMM4 で実際に書き出せるゆっくり�
 - 統合 commit: challenge の場所 `5d92939`、slim `e09c536`、continuation `ad158d8`、B系統 `3e882d7`。HEAD は `git log -1`。
 - テスト結果（2026-12-05、この端末）: `pytest tests` は 1,339 件中 39 件失敗・エラー 0。39 件はすべて B系統単体でも同じく失敗する（portable review bundle 9、cue review packet 11、factory 系 15、catalog・benchmark families・history carrier 各 1、`gui/package.json` の期待 hash 1）。原因はこの端末に無い局所素材（`*.local.ymmp`・書き出し済み素材）と、基準 hash の期待値。全体実行は slim で削除した検証記録 40 件を作り直すため、実行後に消す。`scripts/check_project_state_sync.py` は PASS。
 - 上流との一致: `origin/integration/unify-benchmark-and-intake-lines` と `0 0`（push 後に確認）。
+- worktree: 統合済みの `D:\wt\nlm`（slim）と `NLMYTGen-regression-integrity-v1` を外した（ignore 済みのローカルファイルは `D:\AI-Runs\NLMYTGen\removed\20261205\` に保存）。残る 2 つ（`NLMYTGen-baseball-sidequest`、`NLMYTGen-common-foundation-audit`）は未統合の別レーンなので残す。
 - 統合元ブランチ（`codex/yukkuri-six-benchmark-reverse-engineering-v1`・`codex/nlmytgen-portable-review-bundle-v1`・`slim/nlmytgen-product-focus`・`docs/continuation-*`）は origin に残っている。
