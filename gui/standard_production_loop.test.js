@@ -150,9 +150,9 @@ test('execution cannot open by flipping the boolean without bound successor inpu
 test('tracked current basis matches the runtime state and keeps production closed', () => {
   const repoRoot = path.resolve(__dirname, '..');
   const basis = summarizeCurrentBasis(repoRoot);
-  const runtimeState = fs.readFileSync(path.join(repoRoot, 'docs', 'runtime-state.md'), 'utf8');
+  const runtimeState = fs.readFileSync(path.join(repoRoot, 'CONTINUATION.md'), 'utf8');
   assert.equal(basis.ok, true);
-  assert.equal(basis.project_state_id, 'nlmytgen-user-visible-episode-intake-frontier-v1');
+  assert.equal(basis.project_state_id, 'nlmytgen-unified-restart-v1');
   assert.equal(runtimeState.includes(`Project-State-ID: ${basis.project_state_id}`), true);
   assert.equal(basis.sha256, digest(fs.readFileSync(path.join(repoRoot, basis.path))));
   assert.match(basis.artifact_content, /nlmytgen\.episode_intake_current_basis\.v1/);

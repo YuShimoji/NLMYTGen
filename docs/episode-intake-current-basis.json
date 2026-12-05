@@ -1,8 +1,8 @@
 {
   "schema": "nlmytgen.episode_intake_current_basis.v1",
   "projection_of": {
-    "path": "docs/runtime-state.md",
-    "project_state_id": "nlmytgen-user-visible-episode-intake-frontier-v1"
+    "path": "CONTINUATION.md",
+    "project_state_id": "nlmytgen-unified-restart-v1"
   },
   "status": "waiting_human_content_goal",
   "downstream_execution_allowed": false,
